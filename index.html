@@ -3902,18 +3902,19 @@
 
         const defaultCfg = {
             serviceId: 'service_65lgp0c',
-            templateId: 'template_5aw08vj',
-            publicKey: 'fWBkIueSjtLBfSebE'
+            templateId: 'template_zh4ogww',
+            publicKey: 'fWBklueSJtLBfSebE'
         };
 
         let eCfg = defaultCfg;
         try {
             const salvo = JSON.parse(localStorage.getItem('fomek_emailjs_cfg') || 'null');
             if (salvo && salvo.serviceId && salvo.templateId && salvo.publicKey) {
-                if (salvo.serviceId === 'service_65lgp0i') {
-                    salvo.serviceId = 'service_65lgp0c';
-                    localStorage.setItem('fomek_emailjs_cfg', JSON.stringify(salvo));
-                }
+                let mudou = false;
+                if (salvo.serviceId === 'service_65lgp0i') { salvo.serviceId = 'service_65lgp0c'; mudou = true; }
+                if (salvo.templateId === 'template_5aw08vj') { salvo.templateId = 'template_zh4ogww'; mudou = true; }
+                if (salvo.publicKey === 'fWBkIueSjtLBfSebE') { salvo.publicKey = 'fWBklueSJtLBfSebE'; mudou = true; }
+                if (mudou) localStorage.setItem('fomek_emailjs_cfg', JSON.stringify(salvo));
                 eCfg = salvo;
             }
         } catch(e) {}
