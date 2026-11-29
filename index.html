@@ -3901,7 +3901,7 @@
         if (boxSimulado) boxSimulado.classList.add('hidden');
 
         const defaultCfg = {
-            serviceId: 'service_65lgp0i',
+            serviceId: 'service_65lgp0c',
             templateId: 'template_5aw08vj',
             publicKey: 'fWBkIueSjtLBfSebE'
         };
@@ -3910,6 +3910,10 @@
         try {
             const salvo = JSON.parse(localStorage.getItem('fomek_emailjs_cfg') || 'null');
             if (salvo && salvo.serviceId && salvo.templateId && salvo.publicKey) {
+                if (salvo.serviceId === 'service_65lgp0i') {
+                    salvo.serviceId = 'service_65lgp0c';
+                    localStorage.setItem('fomek_emailjs_cfg', JSON.stringify(salvo));
+                }
                 eCfg = salvo;
             }
         } catch(e) {}
