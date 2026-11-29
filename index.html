@@ -3928,6 +3928,7 @@
             suporte_email: 'fomek.adm@gmail.com'
         };
 
+        let erroEmailJS = '';
         try {
             if (typeof emailjs !== 'undefined') {
                 emailjs.init({ publicKey: eCfg.publicKey });
@@ -3936,6 +3937,7 @@
                     showToast(`📩 Código enviado para ${email}! Verifique sua caixa de entrada e spam.`, 'success');
                     return;
                 }
+                erroEmailJS = `Status ${resp?.status || 'desconhecido'}: ${resp?.text || ''}`;
             } else {
                 const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
                     method: 'POST',
@@ -3951,13 +3953,25 @@
                     showToast(`📩 Código enviado para ${email}! Verifique sua caixa de entrada e spam.`, 'success');
                     return;
                 }
+                erroEmailJS = `HTTP ${res.status}: ${await res.text()}`;
             }
         } catch(err) {
+            erroEmailJS = err?.text || err?.message || JSON.stringify(err);
             console.warn('Falha ao enviar via EmailJS:', err);
         }
 
-        if (boxSimulado) boxSimulado.classList.remove('hidden');
-        showToast(`📩 Código de segurança gerado para ${email}!`, 'info');
+        if (boxSimulado) {
+            boxSimulado.classList.remove('hidden');
+            let det = document.getElementById('cad-emailjs-erro-detalhe');
+            if (!det) {
+                det = document.createElement('p');
+                det.id = 'cad-emailjs-erro-detalhe';
+                det.className = 'text-[10px] text-amber-700 mt-1.5 font-mono break-all';
+                boxSimulado.appendChild(det);
+            }
+            det.textContent = erroEmailJS ? `Motivo EmailJS: ${erroEmailJS}` : '';
+        }
+        showToast(`⚠️ E-mail não enviado (${erroEmailJS || 'erro EmailJS'}). Usando código local.`, 'warning');
     }
 
     function confirmarCodigoVerificacao(event) {
