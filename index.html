@@ -20,6 +20,7 @@
     <meta name="apple-mobile-web-app-title" content="FOMEK">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -100,6 +101,58 @@
     <!-- ========================================== -->
     <div id="banner-aviso" class="hidden bg-gradient-to-r from-[#d48491] to-[#ab4e5e] text-white text-center py-2.5 px-4 text-xs font-bold">
         <!-- Injetado via JS -->
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TELA DE ENTRADA: LOGIN / CADASTRO / VISITANTE -->
+    <!-- ========================================== -->
+    <div id="view-auth-entrada" class="hidden fixed inset-0 z-[55] bg-gradient-to-b from-[#fff5f7] via-white to-[#fde8ed] overflow-y-auto flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-[#f0c9d0] p-6 space-y-5 my-auto">
+            <!-- Mascote FOMEK -->
+            <div class="text-center space-y-2">
+                <img src="img/fomek_mascote.png" alt="Mascote FOMEK" class="w-36 h-36 mx-auto object-contain drop-shadow-md">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fde8ed] text-[#ab4e5e] text-[10px] font-black uppercase tracking-widest">
+                    🛵 FOMEK Delivery
+                </div>
+                <h1 class="font-brand text-2xl font-black text-[#2e171e] leading-tight">Bem-vindo ao FOMEK!</h1>
+                <p class="text-xs text-slate-500">Entre na sua conta para pedir ou navegue como visitante.</p>
+            </div>
+
+            <!-- Formulário de Login -->
+            <form onsubmit="fazerLoginCliente(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">E-mail ou WhatsApp *</label>
+                    <input type="text" id="login-identificador" required placeholder="seu@email.com ou (12) 99999-9999" class="w-full px-4 py-3 text-sm border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">Sua Senha *</label>
+                    <input type="password" id="login-senha" required placeholder="Digite sua senha" class="w-full px-4 py-3 text-sm border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-[#ab4e5e] to-[#782333] hover:opacity-95 text-white font-black rounded-2xl shadow-md text-sm flex items-center justify-center gap-2 cursor-pointer transition-all">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Entrar no App FOMEK</span>
+                </button>
+            </form>
+
+            <!-- Divisor -->
+            <div class="flex items-center gap-3 text-[11px] text-slate-400 font-semibold">
+                <div class="flex-1 h-px bg-slate-200"></div>
+                <span>Não tem conta ainda?</span>
+                <div class="flex-1 h-px bg-slate-200"></div>
+            </div>
+
+            <!-- Botões Cadastrar-se & Visitante -->
+            <div class="space-y-2.5">
+                <button type="button" onclick="abrirModalCadastroCliente('novo')" class="w-full py-3.5 bg-[#2e171e] hover:bg-[#4a2d36] text-white font-black rounded-2xl shadow-sm text-sm flex items-center justify-center gap-2 cursor-pointer transition-all">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Cadastrar-se no FOMEK</span>
+                </button>
+                <button type="button" onclick="entrarComoVisitante()" class="w-full py-3 bg-[#fffafb] hover:bg-[#fde8ed] text-[#ab4e5e] font-bold rounded-2xl border border-[#f0c9d0] text-xs flex items-center justify-center gap-2 cursor-pointer transition-all">
+                    <i class="fa-regular fa-eye"></i>
+                    <span>Entrar como Visitante (só olhar o cardápio)</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -743,6 +796,10 @@
                         <div>
                             <input type="email" id="cad-email" placeholder="Seu melhor e-mail *" required class="w-full px-4 py-3 text-sm border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
                             <p class="text-[10px] text-slate-400 mt-1 pl-1">Enviaremos um código de verificação para este e-mail</p>
+                        </div>
+                        <div>
+                            <input type="password" id="cad-senha" placeholder="Crie uma senha de acesso (mín. 4 dígitos) *" minlength="4" required class="w-full px-4 py-3 text-sm border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
+                            <p class="text-[10px] text-slate-400 mt-1 pl-1">Para entrar na sua conta FOMEK</p>
                         </div>
                     </div>
 
@@ -1463,6 +1520,7 @@
 
         // Carregar Perfil do Cliente & Cupons da plataforma
         carregarPerfilCliente();
+        verificarSessaoCliente();
         renderCarrosselCuponsHome();
 
         // Ouvir mudanças do Gestor em tempo real (produtos, lojas novas etc.)
@@ -2485,6 +2543,14 @@
     // AVANÇAR PARA FORMULÁRIO
     // =============================================
     function avancarParaDados() {
+        // Exige cadastro completo para finalizar pedido (Visitantes precisam se cadastrar)
+        const perfilRaw = localStorage.getItem('fomek_cliente_perfil');
+        if (!perfilRaw) {
+            fecharModalSacola();
+            showToast('👤 Para finalizar seu pedido, faça seu cadastro rápido no FOMEK!', 'warning');
+            abrirModalCadastroCliente('novo');
+            return;
+        }
         const minimo = configLoja.pedidoMinimo || 20;
         const sub = calcularSubtotal();
         if (sub < minimo) {
@@ -3269,6 +3335,7 @@
 
             if (!perfilRaw) {
                 if (headerEnd) headerEnd.textContent = "Cadastrar meu endereço";
+                atualizarVisualizacaoPerfil();
                 atualizarBadgeNotificacoes();
                 return;
             }
@@ -3294,6 +3361,60 @@
         } catch(e) {
             console.warn('Erro ao carregar perfil:', e);
         }
+    }
+
+    // =============================================
+    // AUTH: TELA DE ENTRADA / LOGIN / VISITANTE
+    // =============================================
+    const FOMEK_VISITANTE_KEY = 'fomek_modo_visitante';
+
+    function verificarSessaoCliente() {
+        const perfil = localStorage.getItem('fomek_cliente_perfil');
+        const visitante = sessionStorage.getItem(FOMEK_VISITANTE_KEY);
+        const telaAuth = document.getElementById('view-auth-entrada');
+        if (!telaAuth) return;
+        if (perfil || visitante) {
+            telaAuth.classList.add('hidden');
+        } else {
+            telaAuth.classList.remove('hidden');
+        }
+    }
+
+    function fazerLoginCliente(event) {
+        if (event) event.preventDefault();
+        const ident = (document.getElementById('login-identificador')?.value || '').trim().toLowerCase();
+        const senha = (document.getElementById('login-senha')?.value || '').trim();
+        if (!ident || !senha) {
+            showToast('⚠️ Preencha e-mail/WhatsApp e senha.', 'warning');
+            return;
+        }
+        let perfil = null;
+        try { perfil = JSON.parse(localStorage.getItem('fomek_cliente_perfil') || 'null'); } catch(e){}
+        if (!perfil) {
+            showToast('❌ Cadastro não encontrado neste aparelho. Clique em "Cadastrar-se no FOMEK".', 'error');
+            return;
+        }
+        const emailMatch = perfil.email && perfil.email.toLowerCase() === ident;
+        const telLimpo = (perfil.telefone || '').replace(/\D/g, '');
+        const identLimpo = ident.replace(/\D/g, '');
+        const telMatch = identLimpo.length >= 10 && telLimpo === identLimpo;
+        if (!emailMatch && !telMatch) {
+            showToast('❌ E-mail ou WhatsApp não encontrado.', 'error');
+            return;
+        }
+        if (perfil.senha && perfil.senha !== senha) {
+            showToast('❌ Senha incorreta.', 'error');
+            return;
+        }
+        sessionStorage.removeItem(FOMEK_VISITANTE_KEY);
+        document.getElementById('view-auth-entrada')?.classList.add('hidden');
+        showToast(`👋 Bem-vindo(a), ${(perfil.nome || 'Cliente').split(' ')[0]}!`, 'success');
+    }
+
+    function entrarComoVisitante() {
+        sessionStorage.setItem(FOMEK_VISITANTE_KEY, 'true');
+        document.getElementById('view-auth-entrada')?.classList.add('hidden');
+        showToast('👁️ Modo visitante — cadastre-se para fazer pedidos!', 'info');
     }
 
     function atualizarVisualizacaoPerfil() {
@@ -3646,6 +3767,7 @@
                 if (p.cpf && document.getElementById('cad-cpf')) document.getElementById('cad-cpf').value = p.cpf;
                 if (p.telefone && document.getElementById('cad-telefone')) document.getElementById('cad-telefone').value = p.telefone;
                 if (p.email && document.getElementById('cad-email')) document.getElementById('cad-email').value = p.email;
+                if (p.senha && document.getElementById('cad-senha')) document.getElementById('cad-senha').value = p.senha;
                 if (p.endereco) {
                     if (p.endereco.rua && document.getElementById('cad-rua')) document.getElementById('cad-rua').value = p.endereco.rua;
                     if (p.endereco.numero && document.getElementById('cad-numero')) document.getElementById('cad-numero').value = p.endereco.numero;
@@ -3681,6 +3803,7 @@
         const cpf = document.getElementById('cad-cpf').value.trim();
         const telefone = document.getElementById('cad-telefone').value.trim();
         const email = document.getElementById('cad-email').value.trim();
+        const senha = (document.getElementById('cad-senha')?.value || '').trim();
         const rua = document.getElementById('cad-rua').value.trim();
         const numero = document.getElementById('cad-numero').value.trim();
         const complemento = document.getElementById('cad-complemento').value.trim();
@@ -3708,6 +3831,11 @@
             document.getElementById('cad-email').focus();
             return;
         }
+        if (!senha || senha.length < 4) {
+            showToast('⚠️ Crie uma senha de acesso de no mínimo 4 dígitos.', 'warning');
+            document.getElementById('cad-senha')?.focus();
+            return;
+        }
         if (!rua || !numero || !bairro) {
             showToast('⚠️ Preencha seu endereço de entrega em Lorena.', 'warning');
             return;
@@ -3724,6 +3852,7 @@
             perfilJaExistia.nome = nome;
             perfilJaExistia.cpf = cpf;
             perfilJaExistia.telefone = telefone;
+            if (senha) perfilJaExistia.senha = senha;
             perfilJaExistia.receberOfertas = ofertas;
             perfilJaExistia.endereco = {
                 rua, numero, complemento, bairro, cidade: 'Lorena', uf: 'SP', referencia
@@ -3740,6 +3869,7 @@
             cpf,
             telefone,
             email,
+            senha,
             emailVerificado: false,
             receberOfertas: ofertas,
             endereco: {
@@ -3784,29 +3914,43 @@
             }
         } catch(e) {}
 
+        const templateParams = {
+            to_email: email,
+            email: email,
+            user_email: email,
+            recipient: email,
+            to_name: nome,
+            name: nome,
+            codigo: codigo,
+            code: codigo,
+            passcode: codigo,
+            app_name: 'FOMEK Delivery',
+            suporte_email: 'fomek.adm@gmail.com'
+        };
+
         try {
-            const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    service_id: eCfg.serviceId,
-                    template_id: eCfg.templateId,
-                    user_id: eCfg.publicKey,
-                    template_params: {
-                        to_email: email,
-                        email: email,
-                        to_name: nome,
-                        name: nome,
-                        codigo: codigo,
-                        code: codigo,
-                        app_name: 'FOMEK Delivery',
-                        suporte_email: 'fomek.adm@gmail.com'
-                    }
-                })
-            });
-            if (res.ok) {
-                showToast(`📩 Código enviado para ${email}! Verifique sua caixa de entrada.`, 'success');
-                return;
+            if (typeof emailjs !== 'undefined') {
+                emailjs.init({ publicKey: eCfg.publicKey });
+                const resp = await emailjs.send(eCfg.serviceId, eCfg.templateId, templateParams);
+                if (resp && resp.status === 200) {
+                    showToast(`📩 Código enviado para ${email}! Verifique sua caixa de entrada e spam.`, 'success');
+                    return;
+                }
+            } else {
+                const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        service_id: eCfg.serviceId,
+                        template_id: eCfg.templateId,
+                        user_id: eCfg.publicKey,
+                        template_params: templateParams
+                    })
+                });
+                if (res.ok) {
+                    showToast(`📩 Código enviado para ${email}! Verifique sua caixa de entrada e spam.`, 'success');
+                    return;
+                }
             }
         } catch(err) {
             console.warn('Falha ao enviar via EmailJS:', err);
@@ -3832,6 +3976,8 @@
 
         perfilCadastroTemporario.emailVerificado = true;
         localStorage.setItem('fomek_cliente_perfil', JSON.stringify(perfilCadastroTemporario));
+        sessionStorage.removeItem(FOMEK_VISITANTE_KEY);
+        document.getElementById('view-auth-entrada')?.classList.add('hidden');
         
         carregarPerfilCliente();
         fecharModalCadastroCliente();
@@ -3890,9 +4036,11 @@
     function limparPerfilCliente() {
         if (confirm('Deseja realmente sair e limpar seus dados deste aparelho?')) {
             localStorage.removeItem('fomek_cliente_perfil');
+            sessionStorage.removeItem(FOMEK_VISITANTE_KEY);
             carregarPerfilCliente();
             showToast('Dados removidos com sucesso.', 'info');
             navSwitchTab('inicio');
+            document.getElementById('view-auth-entrada')?.classList.remove('hidden');
         }
     }
 

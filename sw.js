@@ -1,5 +1,5 @@
 // Service Worker para FOMEK seu app de Delivery
-const CACHE_NAME = 'fomek-cache-v3';
+const CACHE_NAME = 'fomek-cache-v4';
 const ASSETS_TO_CACHE = [
   './index.html',
   './pedido.html',
@@ -10,6 +10,7 @@ const ASSETS_TO_CACHE = [
   './js/asaas.js',
   './js/cloud.js',
   './img/fomek_logo.png',
+  './img/fomek_mascote.png',
   './img/fomek_favicon.png',
   './img/logo.png',
   './img/icon-192.png',
