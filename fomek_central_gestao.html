@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fomek • Central de Gestão</title>
+<title>FOMEK • Central de Gestão</title>
 <link rel="icon" type="image/png" href="img/fomek_favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <style>
 :root{
   --bg:#0f1216;
@@ -316,6 +317,7 @@ tr:hover td{background:#1e242c}
     <button data-page="manager"><span class="ico">⌂</span> Gestor da loja</button>
     <button data-page="promotions"><span class="ico">🔥</span> Marketing & Promoções</button>
     <button data-page="cupons"><span class="ico">🎟️</span> Cupons & Entrega Grátis</button>
+    <button data-page="clientes"><span class="ico">🔔</span> Notificações & Clientes</button>
   </nav>
   <div class="nav-label">Sistema</div>
   <nav class="nav">
@@ -359,7 +361,7 @@ tr:hover td{background:#1e242c}
     <div class="manager-hero"><div><div class="eyebrow" style="color:#ffad85">Painel do parceiro</div><h2 id="managerName">Nome da loja</h2><p id="managerMeta">Categoria • Responsável</p></div><div class="store-logo" id="managerLogo">L</div></div>
     <div class="manager-tabs"><button class="active" data-tab="overview">Resumo</button><button data-tab="profile">Dados da loja</button><button data-tab="products">Cardápio e produtos</button><button data-tab="orders">Pedidos</button><button data-tab="team">Equipe e acesso</button></div>
     <div class="manager-content" id="managerContent"></div>
-    <div class="notice">Área demonstrativa do gestor. Os módulos de cardápio, pedidos, equipe e financeiro podem ser conectados e desenvolvidos nas próximas etapas.</div>
+    <div class="notice">✅ Painel integrado: gerencie os dados do parceiro acima ou clique em <b>Abrir Página de Gestão da Loja</b> para operar pedidos e cozinha em tempo real.</div>
   </div>
 </section>
 <section id="page-settings" class="page hidden">
@@ -405,16 +407,46 @@ tr:hover td{background:#1e242c}
     </div>
   </div>
 
+  <div class="card" style="max-width:760px;margin-bottom:20px">
+    <div class="panel-head">
+      <div>
+        <h2 style="display:flex;align-items:center;gap:8px">
+          <span style="font-size:20px">📧</span> Envio Real de E-mail (EmailJS)
+        </h2>
+        <p>Envie o código de verificação de 6 dígitos diretamente para o e-mail do cliente ao se cadastrar no app.</p>
+      </div>
+      <span id="emailjs-status-badge" class="pill inactive">Não configurado</span>
+    </div>
+    <div class="form-grid" style="margin-top:14px">
+      <div class="form-group">
+        <label>Service ID (EmailJS) *</label>
+        <input id="cfgEmailJsService" placeholder="ex: service_abc123" style="font-family:monospace;font-size:13px">
+      </div>
+      <div class="form-group">
+        <label>Template ID (EmailJS) *</label>
+        <input id="cfgEmailJsTemplate" placeholder="ex: template_xyz789" style="font-family:monospace;font-size:13px">
+      </div>
+      <div class="form-group full">
+        <label>Public Key (EmailJS) *</label>
+        <input id="cfgEmailJsKey" placeholder="ex: user_AbCdEfGhIjKlMnOp" style="font-family:monospace;font-size:13px">
+        <small>Variáveis usadas no template: <code>{{to_email}}</code>, <code>{{to_name}}</code> e <code>{{codigo}}</code></small>
+      </div>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="salvarConfigEmailJS()">📧 Salvar &amp; Sincronizar EmailJS</button>
+    </div>
+  </div>
+
   <div class="card" style="max-width:760px">
     <div class="panel-head"><div><h2>Dados da plataforma</h2><p>Identificação da operação</p></div></div>
     <div class="form-grid">
-      <div class="form-group"><label>Nome da plataforma</label><input value="Fomek" id="platformName"></div>
-      <div class="form-group"><label>E-mail administrativo</label><input placeholder="admin@fomek.com.br" type="email"></div>
-      <div class="form-group"><label>Telefone de suporte</label><input placeholder="(00) 00000-0000"></div>
-      <div class="form-group"><label>Moeda</label><select><option>Real (R$)</option></select></div>
+      <div class="form-group"><label>Nome da plataforma</label><input value="FOMEK Delivery" id="platformName"></div>
+      <div class="form-group"><label>E-mail administrativo</label><input id="platformEmail" value="fomek.adm@gmail.com" placeholder="fomek.adm@gmail.com" type="email"></div>
+      <div class="form-group"><label>Telefone de suporte (WhatsApp)</label><input id="platformPhone" value="(12) 98183-0623" placeholder="(12) 98183-0623"></div>
+      <div class="form-group"><label>Moeda</label><select id="platformCurrency"><option>Real (R$)</option></select></div>
     </div>
     <div class="modal-actions">
-      <button class="btn btn-primary" onclick="toast('Configurações salvas!')">Salvar alterações</button>
+      <button class="btn btn-primary" onclick="salvarDadosPlataforma()">Salvar alterações</button>
     </div>
   </div>
 </section>
@@ -546,8 +578,116 @@ tr:hover td{background:#1e242c}
     </div>
   </div>
 </section>
+
+<!-- SEÇÃO: NOTIFICAÇÕES DO APP & CLIENTES -->
+<section id="page-clientes" class="page hidden">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Relacionamento &amp; Avisos</div>
+      <h1>Notificações &amp; Clientes</h1>
+      <p>Envie avisos e novidades para o Perfil e Sino do aplicativo FOMEK e acompanhe o histórico de compras.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="openNotifModal()">＋ Nova Notificação</button>
+      <button class="btn btn-light" onclick="salvarNotifSupabase()">⚡ Sincronizar com App</button>
+    </div>
+  </div>
+
+  <!-- Bloco 1: Notificações do App -->
+  <div class="card" style="margin-bottom:22px">
+    <div class="panel-head">
+      <div>
+        <h2>🔔 Notificações &amp; Avisos no App</h2>
+        <p>Tudo que estiver ativo aqui cai automaticamente na aba <b>Notificações</b> do perfil dos clientes e no sininho do topo.</p>
+      </div>
+      <button class="btn btn-primary" onclick="openNotifModal()">＋ Enviar Aviso</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Título / Tipo</th>
+            <th>Mensagem</th>
+            <th>Data</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="notifRows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Bloco 2: Histórico de Compras & Clientes -->
+  <div class="card">
+    <div class="panel-head">
+      <div>
+        <h2>🛍️ Histórico de Compras Recentes</h2>
+        <p id="clientesHistCount">Pedidos registrados na plataforma</p>
+      </div>
+      <button class="btn btn-light" onclick="renderClientesNotifPage()">↻ Atualizar</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente / Contato</th>
+            <th>Loja</th>
+            <th>Itens</th>
+            <th>Valor Total</th>
+            <th>Pagamento</th>
+            <th>Data / Status</th>
+          </tr>
+        </thead>
+        <tbody id="clientesHistRows"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 </div>
 </main>
+</div>
+
+<!-- Modal Criar / Editar Notificação -->
+<div class="modal-backdrop hidden" id="notifModal">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head">
+      <h2 id="modalNotifTitle">Nova Notificação para o App</h2>
+      <button class="close" onclick="closeNotifModal()">×</button>
+    </div>
+    <form id="notifForm" onsubmit="salvarNotifForm(event)">
+      <input type="hidden" id="notifId">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Título da Notificação *</label>
+          <input id="notifTitle" required placeholder="Ex.: Novidade no FOMEK! Entrega grátis hoje">
+        </div>
+        <div class="form-group">
+          <label>Tipo</label>
+          <select id="notifType">
+            <option value="novidade">✨ Novidade</option>
+            <option value="promocao">🔥 Promoção</option>
+            <option value="aviso">📢 Aviso Geral</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Status</label>
+          <select id="notifStatus">
+            <option value="true">🟢 Ativa (visível no app)</option>
+            <option value="false">⏸️ Pausada</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Mensagem *</label>
+          <textarea id="notifMessage" rows="3" required placeholder="Escreva o aviso completo que o cliente verá no Perfil..."></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" onclick="closeNotifModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar Notificação</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <!-- Modal Criar / Editar Cupom -->
@@ -818,7 +958,9 @@ async function sincronizarComSupabase() {
         }
 
         if (data && data.value && Array.isArray(data.value)) {
-            stores = data.value.map(normalizarLoja);
+            const demoIds = ['fomek-burger', 'bella-lorena-pizzas', 'acai-tropical', 'pastelaria-imperial'];
+            const limpas = data.value.filter(s => !demoIds.includes((s.id || '').toLowerCase()));
+            stores = limpas.map(normalizarLoja);
             saveLocal(false); // atualiza localmente sem loop
             renderAll();
             console.log('Lojas sincronizadas da nuvem Supabase!');
@@ -848,6 +990,18 @@ async function sincronizarComSupabase() {
             localStorage.setItem('fomek_cupons', JSON.stringify(cuponsLista));
             renderCuponsPage();
             console.log('Cupons sincronizados do Supabase!');
+        }
+
+        // Sincronizar Notificações do App
+        const { data: dataNotif } = await supabaseClient
+            .from('fomek_config')
+            .select('value')
+            .eq('key', 'fomek_notificacoes')
+            .single();
+        if (dataNotif && dataNotif.value && Array.isArray(dataNotif.value)) {
+            localStorage.setItem('fomek_notificacoes', JSON.stringify(dataNotif.value));
+            if (typeof renderClientesNotifPage === 'function') renderClientesNotifPage();
+            console.log('Notificações sincronizadas do Supabase!');
         }
     } catch(err) {
         console.warn('Falha na sincronização Supabase:', err);
@@ -936,9 +1090,16 @@ function loadStores() {
     if (!saved) saved = localStorage.getItem('fomek_stores_v1');
     if (saved) {
         try {
-            const parsed = JSON.parse(saved);
+            let parsed = JSON.parse(saved);
             if (Array.isArray(parsed) && parsed.length > 0) {
-                return parsed.map(normalizarLoja);
+                if (!localStorage.getItem('fomek_demo_removed_v1')) {
+                    const demoIds = ['fomek-burger', 'bella-lorena-pizzas', 'acai-tropical', 'pastelaria-imperial'];
+                    parsed = parsed.filter(l => !demoIds.includes((l.id || '').toLowerCase()));
+                    parsed = parsed.map(l => l.id === 'dasilva-doceria' ? Object.assign({}, l, { phone: '5512982264785', whatsapp: '5512982264785' }) : l);
+                    localStorage.setItem('fomek_demo_removed_v1', '1');
+                    localStorage.setItem(KEY, JSON.stringify(parsed));
+                }
+                if (parsed.length > 0) return parsed.map(normalizarLoja);
             }
         } catch (e) {}
     }
@@ -1068,6 +1229,7 @@ function navigate(page) {
         manager: 'Gestor da loja',
         promotions: 'Marketing & Promoções',
         cupons: 'Cupons & Entrega Grátis',
+        clientes: 'Notificações & Clientes',
         settings: 'Configurações'
     })[page] || 'Central';
     $('sidebar').classList.remove('open');
@@ -1075,16 +1237,70 @@ function navigate(page) {
     if (page === 'stores') renderStores();
     if (page === 'promotions') renderPromotionsPage();
     if (page === 'cupons') renderCuponsPage();
+    if (page === 'clientes') renderClientesNotifPage();
     if (page === 'settings') {
         const cfg = getSupabaseConfig();
         if ($('cfgSupabaseUrl')) $('cfgSupabaseUrl').value = cfg.url;
         if ($('cfgSupabaseKey')) $('cfgSupabaseKey').value = cfg.key;
+        try {
+            const eCfg = JSON.parse(localStorage.getItem('fomek_emailjs_cfg') || '{}');
+            const svc = eCfg.serviceId || 'service_65lgp0i';
+            const tpl = eCfg.templateId || 'template_5aw08vj';
+            const pub = eCfg.publicKey || 'fWBkIueSjtLBfSebE';
+            if ($('cfgEmailJsService')) $('cfgEmailJsService').value = svc;
+            if ($('cfgEmailJsTemplate')) $('cfgEmailJsTemplate').value = tpl;
+            if ($('cfgEmailJsKey')) $('cfgEmailJsKey').value = pub;
+            const badge = $('emailjs-status-badge');
+            if (badge && svc && tpl && pub) {
+                badge.className = 'pill active';
+                badge.textContent = 'EmailJS Ativo';
+            }
+        } catch(e) {}
+        try {
+            const pCfg = JSON.parse(localStorage.getItem('fomek_platform_cfg') || '{}');
+            if (pCfg.name && $('platformName')) $('platformName').value = pCfg.name;
+            if (pCfg.email && $('platformEmail')) $('platformEmail').value = pCfg.email;
+            if (pCfg.phone && $('platformPhone')) $('platformPhone').value = pCfg.phone;
+        } catch(e) {}
     }
     window.scrollTo(0, 0);
 }
 
 document.querySelectorAll('.nav button').forEach(b => b.addEventListener('click', () => navigate(b.dataset.page)));
 $('mobileMenu').onclick = () => $('sidebar').classList.toggle('open');
+
+function salvarConfigEmailJS() {
+    const cfg = {
+        serviceId: ($('cfgEmailJsService')?.value || '').trim(),
+        templateId: ($('cfgEmailJsTemplate')?.value || '').trim(),
+        publicKey: ($('cfgEmailJsKey')?.value || '').trim()
+    };
+    localStorage.setItem('fomek_emailjs_cfg', JSON.stringify(cfg));
+    const badge = $('emailjs-status-badge');
+    if (badge) {
+        if (cfg.serviceId && cfg.templateId && cfg.publicKey) {
+            badge.className = 'pill active';
+            badge.textContent = 'EmailJS Ativo';
+        } else {
+            badge.className = 'pill inactive';
+            badge.textContent = 'Não configurado';
+        }
+    }
+    if (typeof syncKeyToSupabase === 'function') {
+        syncKeyToSupabase('fomek_emailjs_cfg', cfg);
+    }
+    toast('📧 Configuração do EmailJS salva e sincronizada!');
+}
+
+function salvarDadosPlataforma() {
+    const pCfg = {
+        name: ($('platformName')?.value || 'FOMEK Delivery').trim(),
+        email: ($('platformEmail')?.value || '').trim(),
+        phone: ($('platformPhone')?.value || '').trim()
+    };
+    localStorage.setItem('fomek_platform_cfg', JSON.stringify(pCfg));
+    toast('Configurações da plataforma salvas!');
+}
 
 function autoSlug(nome) {
     const slugInp = $('storeSlug');
@@ -1522,13 +1738,13 @@ const PROMOCOES_PADRAO = {
         },
         {
             id: 'b3',
-            titulo: 'Frete Grátis hoje!',
-            subtitulo: 'Fomek Burger & Grill',
-            tag: '🔥 OFERTA',
-            lojaId: 'fomek-burger',
+            titulo: 'Clube FOMEK • Cupons!',
+            subtitulo: 'Entrega Grátis em Lorena',
+            tag: '🎁 CUPOM',
+            lojaId: 'dasilva-doceria',
             gradiente: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%)',
             imagem: '',
-            emoji: '🍔',
+            emoji: '🎁',
             ativo: true
         }
     ],
@@ -1549,44 +1765,16 @@ const PROMOCOES_PADRAO = {
         },
         {
             id: 'p2',
-            titulo: 'X Burguer Artesanal Especial c/ Queijo',
-            lojaId: 'fomek-burger',
-            lojaNome: 'Fomek Burger & Grill',
-            precoDe: '20,99',
-            precoPor: '4,99',
-            tempo: '41–51 min',
-            frete: 'Grátis',
-            emoji: '🍔',
-            imagem: '',
-            bgCard: 'from-[#fff3e0] to-[#ffe0b2]',
-            ativo: true
-        },
-        {
-            id: 'p3',
-            titulo: 'Pizza Mix Flavors Grande Especial',
-            lojaId: 'bella-lorena-pizzas',
-            lojaNome: 'Pizzaria Bella Lorena',
-            precoDe: '55,00',
-            precoPor: '29,90',
+            titulo: 'Fatia Brownie Ninho com Nutella',
+            lojaId: 'dasilva-doceria',
+            lojaNome: 'Da Silva Doceria',
+            precoDe: '29,90',
+            precoPor: '25,00',
             tempo: '30–45 min',
             frete: 'Grátis',
-            emoji: '🍕',
+            emoji: '🍰',
             imagem: '',
-            bgCard: 'from-[#fce4ec] to-[#f48fb1]',
-            ativo: true
-        },
-        {
-            id: 'p4',
-            titulo: 'Açaí 500ml com Cobertura e Frutas',
-            lojaId: 'acai-tropical',
-            lojaNome: 'Açaí Tropical',
-            precoDe: '24,90',
-            precoPor: '15,90',
-            tempo: '20–35 min',
-            frete: 'Grátis',
-            emoji: '🍇',
-            imagem: '',
-            bgCard: 'from-[#ede7f6] to-[#9575cd]',
+            bgCard: 'from-[#fff3e0] to-[#ffe0b2]',
             ativo: true
         }
     ]
@@ -2148,6 +2336,161 @@ async function salvarCuponsSupabase(notificar = true) {
 
 function esc(v) {
     return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// ==========================================
+// NOTIFICAÇÕES DO APP & HISTÓRICO DE CLIENTES
+// ==========================================
+function loadNotificacoes() {
+    try {
+        const raw = localStorage.getItem('fomek_notificacoes');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+        }
+    } catch(e) {}
+    return [
+        {
+            id: 'n_welcome',
+            titulo: 'Bem-vindo ao FOMEK Delivery!',
+            mensagem: 'Explore as lojas de Lorena, aplique cupons no Clube FOMEK e acompanhe seu pedido em tempo real.',
+            tipo: 'novidade',
+            data: new Date().toLocaleDateString('pt-BR'),
+            ativa: true
+        }
+    ];
+}
+
+function saveNotificacoes(lista, sync = true) {
+    localStorage.setItem('fomek_notificacoes', JSON.stringify(lista));
+    if (sync && typeof syncKeyToSupabase === 'function') {
+        syncKeyToSupabase('fomek_notificacoes', lista);
+    }
+}
+
+function salvarNotifSupabase() {
+    const lista = loadNotificacoes();
+    saveNotificacoes(lista, true);
+    toast('🔔 Notificações sincronizadas com o App!');
+}
+
+function renderClientesNotifPage() {
+    const lista = loadNotificacoes();
+    const tbody = $('notifRows');
+    if (tbody) {
+        if (lista.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Nenhuma notificação cadastrada.</td></tr>';
+        } else {
+            const iconMap = { promocao: '🔥 Promoção', novidade: '✨ Novidade', aviso: '📢 Aviso' };
+            tbody.innerHTML = lista.map(n => `
+                <tr>
+                    <td><b>${esc(n.titulo)}</b><div class="store-sub">${iconMap[n.tipo] || '🔔 Aviso'}</div></td>
+                    <td style="max-width:300px;font-size:12px;color:#94a3b8">${esc(n.mensagem)}</td>
+                    <td>${esc(n.data || '-')}</td>
+                    <td><span class="pill ${n.ativa !== false ? 'active' : 'inactive'}">${n.ativa !== false ? 'Ativa' : 'Pausada'}</span></td>
+                    <td>
+                        <div class="actions">
+                            <button class="icon-btn" title="Editar" onclick="openNotifModal('${n.id}')">✎</button>
+                            <button class="icon-btn" title="${n.ativa !== false ? 'Pausar' : 'Ativar'}" onclick="toggleNotifStatus('${n.id}')">${n.ativa !== false ? '⏸' : '▶'}</button>
+                            <button class="icon-btn" title="Excluir" onclick="deleteNotif('${n.id}')">✕</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    }
+
+    // Histórico de compras
+    let vendas = [];
+    try { vendas = JSON.parse(localStorage.getItem('ds_vendas') || '[]'); } catch(e) {}
+    if (!Array.isArray(vendas)) vendas = [];
+    const countEl = $('clientesHistCount');
+    if (countEl) countEl.textContent = `${vendas.length} ${vendas.length === 1 ? 'pedido registrado' : 'pedidos registrados'}`;
+
+    const hBody = $('clientesHistRows');
+    if (hBody) {
+        if (vendas.length === 0) {
+            hBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">Nenhum pedido realizado ainda.</td></tr>';
+        } else {
+            hBody.innerHTML = vendas.slice(0, 50).map(v => {
+                const lojaNome = v.lojaNome || (stores.find(s => s.id === v.lojaId)?.name) || 'Da Silva Doceria';
+                const total = (parseFloat(v.totalBruto) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                const itens = (v.itens || []).map(i => `${i.qtd}x ${i.nome}`).join(', ');
+                return `
+                    <tr>
+                        <td><b>${esc(v.cliente || 'Cliente')}</b><div class="store-sub">${esc(v.telefone || v.email || '')}</div></td>
+                        <td><b>${esc(lojaNome)}</b></td>
+                        <td style="max-width:220px;font-size:12px;color:#94a3b8">${esc(itens || '-')}</td>
+                        <td><b style="color:var(--green)">${total}</b></td>
+                        <td style="font-size:12px">${esc(v.formaPagamento || '-')}</td>
+                        <td><div>${esc(v.data || '-')}</div><span class="pill active">${esc(v.status || 'Pendente')}</span></td>
+                    </tr>
+                `;
+            }).join('');
+        }
+    }
+}
+
+function openNotifModal(id = '') {
+    const lista = loadNotificacoes();
+    const n = lista.find(x => x.id === id);
+    $('notifForm').reset();
+    $('notifId').value = n ? n.id : '';
+    $('modalNotifTitle').textContent = n ? 'Editar Notificação' : 'Nova Notificação para o App';
+    if (n) {
+        $('notifTitle').value = n.titulo || '';
+        $('notifType').value = n.tipo || 'novidade';
+        $('notifStatus').value = n.ativa !== false ? 'true' : 'false';
+        $('notifMessage').value = n.mensagem || '';
+    }
+    $('notifModal').classList.remove('hidden');
+}
+
+function closeNotifModal() {
+    $('notifModal').classList.add('hidden');
+}
+
+function salvarNotifForm(e) {
+    e.preventDefault();
+    const lista = loadNotificacoes();
+    const id = $('notifId').value;
+    const obj = {
+        id: id || ('notif_' + Date.now()),
+        titulo: $('notifTitle').value.trim(),
+        tipo: $('notifType').value,
+        ativa: $('notifStatus').value === 'true',
+        mensagem: $('notifMessage').value.trim(),
+        data: new Date().toLocaleDateString('pt-BR')
+    };
+    if (id) {
+        const idx = lista.findIndex(x => x.id === id);
+        if (idx >= 0) lista[idx] = obj;
+    } else {
+        lista.unshift(obj);
+    }
+    saveNotificacoes(lista, true);
+    closeNotifModal();
+    renderClientesNotifPage();
+    toast('🔔 Notificação salva e enviada para o App!');
+}
+
+function toggleNotifStatus(id) {
+    const lista = loadNotificacoes();
+    const idx = lista.findIndex(x => x.id === id);
+    if (idx >= 0) {
+        lista[idx].ativa = lista[idx].ativa === false;
+        saveNotificacoes(lista, true);
+        renderClientesNotifPage();
+        toast('Status da notificação atualizado!');
+    }
+}
+
+function deleteNotif(id) {
+    if (!confirm('Deseja excluir esta notificação?')) return;
+    const lista = loadNotificacoes().filter(x => x.id !== id);
+    saveNotificacoes(lista, true);
+    renderClientesNotifPage();
+    toast('Notificação excluída!');
 }
 
 // ==========================================

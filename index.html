@@ -4,15 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#2e171e">
-    <meta name="description" content="Da Silva Doceria - Peça seus doces favoritos com entrega na sua casa!">
-    <meta property="og:title" content="FOMEK seu app de Delivery 🍬 Da Silva Doceria">
-    <meta property="og:description" content="Brigadeiros artesanais, copinhos, cones, brownies e muito mais feitos com amor. 💖">
-    <title>FOMEK seu app de Delivery 🍬 Da Silva Doceria</title>
+    <meta name="description" content="FOMEK Delivery — Os melhores restaurantes, docerias e hamburguerias de Lorena-SP na palma da sua mão!">
+    <meta property="og:title" content="FOMEK Delivery — Peça agora em Lorena-SP">
+    <meta property="og:description" content="Da Silva Doceria, Fomek Burger, Pizzaria e muito mais. Delivery rápido em Lorena com rastreamento em tempo real! 🛵">
+    <meta property="og:image" content="img/fomek_logo.png">
+    <title>FOMEK Delivery — Lorena-SP</title>
 
     <!-- PWA Web App Manifest & Ícones Mobile -->
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="img/fomek_favicon.png">
-    <link rel="apple-touch-icon" href="img/fomek_favicon.png">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -88,8 +89,8 @@
         .loja-card-ifood:active { background: #fdf5f6; }
 
         /* ===== VIEWS EXTRAS ===== */
-        #view-busca, #view-pedidos, #view-perfil { display: none; }
-        #view-busca.ativo, #view-pedidos.ativo, #view-perfil.ativo { display: block; }
+        #view-busca, #view-pedidos { display: none; }
+        #view-busca.ativo, #view-pedidos.ativo { display: block; }
     </style>
 </head>
 <body class="min-h-screen">
@@ -109,8 +110,12 @@
         <!-- ===== HEADER ESTILO IFOOD ===== -->
         <header class="bg-white sticky top-0 z-30 shadow-sm">
             <div class="max-w-xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2">
+                <!-- Logo FOMEK -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <img src="img/fomek_logo.png" alt="FOMEK Delivery" class="h-8 object-contain" onerror="this.onerror=null;this.src='img/fomek_favicon.png'">
+                </div>
                 <!-- Localização -->
-                <button type="button" onclick="abrirModalCadastroCliente()" class="flex items-center gap-1.5 min-w-0 flex-1 text-left">
+                <button type="button" onclick="abrirModalCadastroCliente()" class="flex items-center gap-1.5 min-w-0 flex-1 text-left px-2">
                     <i class="fa-solid fa-location-dot text-[#ab4e5e] text-base shrink-0"></i>
                     <div class="min-w-0">
                         <p class="text-[10px] text-slate-400 leading-none">Entregar em</p>
@@ -121,9 +126,9 @@
                     </div>
                 </button>
                 <!-- Sino de notificação -->
-                <button type="button" onclick="abrirPedidos()" class="relative w-10 h-10 rounded-full bg-[#fde8ed] flex items-center justify-center shrink-0">
+                <button type="button" onclick="abrirNotificacoesPerfil()" class="relative w-10 h-10 rounded-full bg-[#fde8ed] flex items-center justify-center shrink-0 cursor-pointer">
                     <i class="fa-solid fa-bell text-[#ab4e5e] text-base"></i>
-                    <span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#ab4e5e] rounded-full text-white text-[9px] font-black flex items-center justify-center">1</span>
+                    <span id="header-notif-badge" class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-[#ab4e5e] rounded-full text-white text-[9px] font-black items-center justify-center hidden">0</span>
                 </button>
             </div>
 
@@ -132,7 +137,7 @@
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <input type="text" id="busca-lojas-input" oninput="filtrarLojas(this.value)"
-                        placeholder="Buscar restaurantes ou pratos..."
+                        placeholder="Buscar restaurantes, pratos ou lojas..."
                         class="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-[#f5f5f5] text-[#2e171e] placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#ab4e5e]">
                 </div>
             </div>
@@ -214,17 +219,17 @@
                         </div>
                     </div>
 
-                    <!-- Banner 3: Burger -->
-                    <div onclick="abrirLoja('fomek-burger')"
+                    <!-- Banner 3: Clube FOMEK -->
+                    <div onclick="abrirClubeFomek()"
                         class="banner-slide snap-center shrink-0 w-[85vw] max-w-[320px] h-32 rounded-2xl overflow-hidden relative cursor-pointer active:scale-[0.98] transition-transform"
                         style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);">
                         <div class="absolute inset-0 p-4 flex items-center justify-between">
                             <div>
-                                <span class="inline-block bg-amber-400 text-black text-[9px] font-black px-2 py-0.5 rounded-full mb-1">🔥 OFERTA</span>
-                                <p class="text-white font-black text-sm leading-tight">Fomek Burger</p>
-                                <p class="text-amber-300 font-black text-lg">Frete Grátis!</p>
+                                <span class="inline-block bg-amber-400 text-black text-[9px] font-black px-2 py-0.5 rounded-full mb-1">🎁 CUPOM</span>
+                                <p class="text-white font-black text-sm leading-tight">Clube FOMEK</p>
+                                <p class="text-amber-300 font-black text-lg">Cupons e Frete Grátis!</p>
                             </div>
-                            <span class="text-5xl">🍔</span>
+                            <span class="text-5xl">🎁</span>
                         </div>
                     </div>
                 </div>
@@ -259,40 +264,14 @@
                         </div>
                     </div>
 
-                    <div onclick="abrirLoja('fomek-burger')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#f0e8e9] cursor-pointer active:scale-[0.97] transition-transform">
-                        <div class="h-24 bg-gradient-to-br from-[#fff3e0] to-[#ffe0b2] flex items-center justify-center text-4xl">🍔</div>
+                    <div onclick="abrirLoja('dasilva-doceria')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#f0e8e9] cursor-pointer active:scale-[0.97] transition-transform">
+                        <div class="h-24 bg-gradient-to-br from-[#fff3e0] to-[#ffe0b2] flex items-center justify-center text-4xl">🍰</div>
                         <div class="p-2.5">
-                            <p class="text-[11px] font-bold text-[#2e171e] leading-tight line-clamp-2">X Burguer Artesanal Especial</p>
-                            <p class="text-xs font-black text-[#16a34a] mt-1">R$ 4,99</p>
-                            <p class="text-[10px] text-slate-400 line-through">R$ 20,99</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="text-[10px] text-slate-400">41–51 min</span>
-                                <span class="text-[10px] font-bold text-[#16a34a]">Grátis</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div onclick="abrirLoja('bella-lorena-pizzas')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#f0e8e9] cursor-pointer active:scale-[0.97] transition-transform">
-                        <div class="h-24 bg-gradient-to-br from-[#fce4ec] to-[#f48fb1] flex items-center justify-center text-4xl">🍕</div>
-                        <div class="p-2.5">
-                            <p class="text-[11px] font-bold text-[#2e171e] leading-tight line-clamp-2">Pizza Mix Flavors Grande</p>
-                            <p class="text-xs font-black text-[#16a34a] mt-1">R$ 29,90</p>
-                            <p class="text-[10px] text-slate-400 line-through">R$ 55,00</p>
+                            <p class="text-[11px] font-bold text-[#2e171e] leading-tight line-clamp-2">Fatia Brownie Ninho com Nutella</p>
+                            <p class="text-xs font-black text-[#16a34a] mt-1">R$ 25,00</p>
+                            <p class="text-[10px] text-slate-400 line-through">R$ 29,90</p>
                             <div class="flex items-center justify-between mt-1">
                                 <span class="text-[10px] text-slate-400">30–45 min</span>
-                                <span class="text-[10px] font-bold text-[#16a34a]">Grátis</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div onclick="abrirLoja('acai-tropical')" class="bg-white rounded-2xl overflow-hidden shadow-sm border border-[#f0e8e9] cursor-pointer active:scale-[0.97] transition-transform">
-                        <div class="h-24 bg-gradient-to-br from-[#ede7f6] to-[#9575cd] flex items-center justify-center text-4xl">🍇</div>
-                        <div class="p-2.5">
-                            <p class="text-[11px] font-bold text-[#2e171e] leading-tight line-clamp-2">Açaí 500ml com Cobertura</p>
-                            <p class="text-xs font-black text-[#16a34a] mt-1">R$ 15,90</p>
-                            <p class="text-[10px] text-slate-400 line-through">R$ 24,90</p>
-                            <div class="flex items-center justify-between mt-1">
-                                <span class="text-[10px] text-slate-400">20–35 min</span>
                                 <span class="text-[10px] font-bold text-[#16a34a]">Grátis</span>
                             </div>
                         </div>
@@ -356,9 +335,12 @@
         <div class="bg-[#2e171e] text-white py-2.5 px-4 flex items-center justify-between sticky top-0 z-30 shadow-md">
             <button type="button" onclick="voltarParaTodasLojas()" class="text-xs font-bold flex items-center gap-2 hover:text-[#e29891] transition-colors cursor-pointer">
                 <i class="fa-solid fa-arrow-left"></i>
-                <span>Todas as Lojas (FOMEK)</span>
+                <span>FOMEK Delivery</span>
             </button>
-            <span class="text-[11px] text-rose-200 uppercase tracking-widest font-semibold" id="topbar-nome-loja">Da Silva Doceria</span>
+            <div class="flex items-center gap-2">
+                <img src="img/fomek_logo.png" alt="FOMEK" class="h-6 object-contain opacity-90" onerror="this.onerror=null;this.style.display='none'">
+                <span class="text-[11px] text-rose-200 uppercase tracking-widest font-semibold" id="topbar-nome-loja">Da Silva Doceria</span>
+            </div>
         </div>
 
         <!-- HERO DA LOJA -->
@@ -380,7 +362,7 @@
                     </div>
                     <div class="flex-1 min-w-0">
                         <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[10px] font-black uppercase tracking-wider text-rose-100 mb-1">
-                            <i class="fa-solid fa-bolt text-amber-300"></i> FOMEK seu app de Delivery
+                            <i class="fa-solid fa-bolt text-amber-300"></i> FOMEK Delivery
                         </div>
                         <h1 id="hero-nome-loja" class="font-brand text-2xl font-black leading-tight">Da Silva Doceria</h1>
                         <p id="hero-slogan-loja" class="text-rose-200 text-xs font-semibold tracking-widest uppercase mt-0.5">✨ Feito com amor & dedicação</p>
@@ -486,12 +468,36 @@
         </header>
 
         <main class="max-w-xl mx-auto px-4 py-4 space-y-4">
+            <!-- Banner Destacado: Fazer Cadastro (exibido quando ainda não há cadastro) -->
+            <div id="perfil-banner-sem-cadastro" class="hidden bg-gradient-to-r from-[#ab4e5e] to-[#782333] text-white rounded-3xl p-5 shadow-lg space-y-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center text-2xl shrink-0">
+                        📍
+                    </div>
+                    <div>
+                        <h2 class="font-black text-base leading-tight">Complete seu Cadastro no FOMEK!</h2>
+                        <p class="text-xs text-rose-100 mt-0.5">Cadastre seu nome, CPF, telefone, e-mail e endereço de entrega para pedir em segundos.</p>
+                    </div>
+                </div>
+                <button type="button" onclick="abrirModalCadastroCliente('novo')" class="w-full py-3 bg-white text-[#ab4e5e] hover:bg-rose-50 font-black rounded-2xl text-sm shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Cadastrar Meus Dados e Endereço</span>
+                </button>
+            </div>
+
             <!-- Card Principal de Usuário -->
             <div class="bg-white rounded-3xl p-5 shadow-xs border border-[#f0c9d0]/60 text-center relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-16 bg-gradient-to-r from-[#d48491] via-[#ab4e5e] to-[#782333] opacity-20"></div>
                 <div class="relative pt-2">
-                    <div id="perfil-avatar-circulo" class="w-20 h-20 mx-auto rounded-full bg-gradient-to-tr from-[#ab4e5e] to-[#e29891] text-white flex items-center justify-center text-3xl font-black shadow-lg border-4 border-white mb-3">
-                        <span id="perfil-avatar-iniciais">👤</span>
+                    <div class="relative w-22 h-22 mx-auto mb-3 inline-block">
+                        <button type="button" onclick="document.getElementById('perfil-foto-input').click()" title="Adicionar ou trocar foto de perfil" class="w-20 h-20 rounded-full bg-gradient-to-tr from-[#ab4e5e] to-[#e29891] text-white flex items-center justify-center text-3xl font-black shadow-lg border-4 border-white overflow-hidden relative cursor-pointer group">
+                            <img id="perfil-avatar-img" src="" alt="Foto do Perfil" class="hidden w-full h-full object-cover">
+                            <span id="perfil-avatar-iniciais">👤</span>
+                        </button>
+                        <button type="button" onclick="document.getElementById('perfil-foto-input').click()" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#2e171e] text-white border-2 border-white flex items-center justify-center text-[11px] shadow-md cursor-pointer hover:bg-[#ab4e5e] transition-colors" title="Alterar foto">
+                            <i class="fa-solid fa-camera"></i>
+                        </button>
+                        <input type="file" id="perfil-foto-input" accept="image/*" class="hidden" onchange="salvarFotoPerfil(event)">
                     </div>
                     <h2 id="perfil-nome-exibicao" class="text-lg font-black text-[#2e171e] leading-tight">Cliente FOMEK</h2>
                     <p id="perfil-email-exibicao" class="text-xs text-slate-500 mt-0.5">cliente@email.com</p>
@@ -547,7 +553,7 @@
                     </div>
                     <div class="p-3 bg-slate-50 rounded-2xl border border-slate-100">
                         <p class="text-[10px] text-slate-400 font-bold uppercase flex items-center justify-between">
-                            <span>CPF (Segurança da Loja)</span>
+                            <span>CPF</span>
                             <i class="fa-solid fa-lock text-[9px] text-emerald-600"></i>
                         </p>
                         <p id="perfil-dado-cpf" class="font-bold text-slate-700 mt-0.5 font-mono">000.000.000-00</p>
@@ -563,7 +569,73 @@
                 </div>
                 <div class="flex items-center gap-2 p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-[11px] text-emerald-800">
                     <i class="fa-solid fa-shield-check text-emerald-600 text-sm shrink-0"></i>
-                    <span>Seu CPF e dados são protegidos e agilizam a aprovação e entrega dos seus pedidos pelas lojas parceiras.</span>
+                    <span>Seus dados são protegidos e agilizam a entrega dos seus pedidos.</span>
+                </div>
+            </div>
+
+            <!-- Card: Histórico de Compras -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-[#f0c9d0]/60 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-[#fde8ed] text-[#ab4e5e] flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h3 class="font-black text-sm text-[#2e171e]">Histórico de Compras</h3>
+                    </div>
+                    <span id="perfil-total-pedidos-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fde8ed] text-[#ab4e5e]">0 pedidos</span>
+                </div>
+                <div id="perfil-historico-lista" class="space-y-2.5">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Card: Formas de Pagamento (Cartões) -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-[#f0c9d0]/60 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-[#fde8ed] text-[#ab4e5e] flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-credit-card"></i>
+                        </div>
+                        <h3 class="font-black text-sm text-[#2e171e]">Formas de Pagamento</h3>
+                    </div>
+                    <button type="button" onclick="abrirModalAdicionarCartao()" class="text-xs text-[#ab4e5e] font-bold hover:underline cursor-pointer flex items-center gap-1">
+                        <i class="fa-solid fa-plus text-[10px]"></i> Adicionar Cartão
+                    </button>
+                </div>
+                <div id="perfil-cartoes-lista" class="space-y-2">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Card: Meus Cupons -->
+            <div class="bg-white rounded-3xl p-5 shadow-xs border border-[#f0c9d0]/60 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-[#fde8ed] text-[#ab4e5e] flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <h3 class="font-black text-sm text-[#2e171e]">Meus Cupons</h3>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-bold">Toque para usar</span>
+                </div>
+                <div id="perfil-cupons-lista" class="space-y-2">
+                    <!-- Preenchido via JS -->
+                </div>
+            </div>
+
+            <!-- Card: Notificações do App -->
+            <div id="perfil-secao-notificacoes" class="bg-white rounded-3xl p-5 shadow-xs border border-[#f0c9d0]/60 space-y-3">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-[#fde8ed] text-[#ab4e5e] flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-bell"></i>
+                        </div>
+                        <h3 class="font-black text-sm text-[#2e171e]">Notificações &amp; Avisos</h3>
+                    </div>
+                    <span id="perfil-notif-count" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
+                </div>
+                <div id="perfil-notificacoes-lista" class="space-y-2">
+                    <!-- Preenchido via JS -->
                 </div>
             </div>
 
@@ -600,6 +672,14 @@
                     </span>
                     <i class="fa-solid fa-chevron-right text-slate-400 text-[11px]"></i>
                 </button>
+                <a href="https://wa.me/5512981830623?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20no%20app%20FOMEK%20Delivery." target="_blank" class="w-full py-3.5 px-4 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-2xl font-bold text-xs text-emerald-800 flex items-center justify-between shadow-2xs transition-all">
+                    <span class="flex items-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-emerald-600 text-base"></i>
+                        <span>Suporte FOMEK • (12) 98183-0623</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-right text-emerald-600 text-[11px]"></i>
+                </a>
+                <p class="text-center text-[10px] text-slate-400 pt-1">Dúvidas ou parcerias: fomek.adm@gmail.com</p>
                 <button type="button" onclick="limparPerfilCliente()" class="w-full py-3 px-4 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i>
                     <span>Sair / Redefinir Dados Deste Aparelho</span>
@@ -611,7 +691,7 @@
     <!-- ========================================== -->
     <!-- MODAL: CADASTRO / PERFIL DO CLIENTE COM 2 PASSOS -->
     <!-- ========================================== -->
-    <div id="modal-cadastro-cliente" class="modal-overlay fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 hidden bg-black/60 backdrop-blur-xs">
+    <div id="modal-cadastro-cliente" class="modal-overlay fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 hidden bg-black/60 backdrop-blur-xs">
         <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl max-h-[92dvh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
             <!-- Cabeçalho do Modal -->
             <div class="p-4 border-b border-[#f0c9d0]/60 flex items-center justify-between bg-gradient-to-r from-[#fff5f7] to-white shrink-0">
@@ -653,7 +733,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div>
                                 <input type="text" id="cad-cpf" placeholder="CPF do titular *" required oninput="mascaraCPF(this)" class="w-full px-4 py-3 text-sm border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
-                                <p class="text-[10px] text-slate-400 mt-1 pl-1"><i class="fa-solid fa-lock text-[9px] text-[#ab4e5e]"></i> Segurança das lojas parceiras</p>
+                                <p class="text-[10px] text-slate-400 mt-1 pl-1"><i class="fa-solid fa-lock text-[9px] text-[#ab4e5e]"></i> Documento do titular</p>
                             </div>
                             <div>
                                 <input type="tel" id="cad-telefone" placeholder="WhatsApp com DDD *" required oninput="mascaraTelefone(this)" class="w-full px-4 py-3 text-sm border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
@@ -954,8 +1034,8 @@
                                 </span>
                             </div>
 
-                            <p class="text-[10px] text-slate-400 leading-tight pt-0.5">
-                                📍 Saída: Av. José Moreira Miguel, 733 (Jd. Primavera). Calculamos a menor rota de tráfego até você.
+                            <p id="checkout-endereco-saida" class="text-[10px] text-slate-400 leading-tight pt-0.5">
+                                📍 Saída da loja selecionada. Calculamos a menor rota de tráfego até você.
                             </p>
                         </div>
                     </div>
@@ -1091,6 +1171,86 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- MODAL: CLUBE FOMEK (CUPONS E BENEFÍCIOS)   -->
+    <!-- ========================================== -->
+    <div id="modal-clube-fomek" onclick="fecharSeClicarFora(event,'modal-clube-fomek')" class="modal-overlay fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 hidden bg-black/55">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-[#f0c9d0] animate-card">
+            <div class="p-4 bg-gradient-to-r from-[#2e171e] to-[#8b4454] text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-xl">🎁</div>
+                    <div>
+                        <h3 class="font-black text-sm">Clube FOMEK • Benefícios</h3>
+                        <p class="text-[10px] text-rose-200">Cupons ativos e entregas grátis para você</p>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('modal-clube-fomek').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/15 text-white hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <div id="clube-fomek-lista" class="p-4 overflow-y-auto space-y-3">
+                <!-- Preenchido dinamicamente via JS -->
+            </div>
+            <div class="p-4 border-t border-[#faedf0] bg-[#fffafb]">
+                <button type="button" onclick="document.getElementById('modal-clube-fomek').classList.add('hidden'); filtrarChipLojas('frete-gratis');" class="w-full py-3 bg-[#ab4e5e] hover:bg-[#8b3846] text-white font-black rounded-2xl text-xs shadow-sm cursor-pointer">
+                    🛵 Ver Lojas com Entrega Grátis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL: ADICIONAR CARTÃO DE CRÉDITO/DÉBITO  -->
+    <!-- ========================================== -->
+    <div id="modal-adicionar-cartao" onclick="fecharSeClicarFora(event,'modal-adicionar-cartao')" class="modal-overlay fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 hidden bg-black/60">
+        <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl border border-[#f0c9d0] animate-card">
+            <div class="p-4 bg-gradient-to-r from-[#2e171e] to-[#5c2a35] text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-base">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-sm">Adicionar Cartão</h3>
+                        <p class="text-[10px] text-rose-200">Salve seu cartão para agilizar seus pedidos</p>
+                    </div>
+                </div>
+                <button type="button" onclick="document.getElementById('modal-adicionar-cartao').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/15 text-white hover:bg-white/25 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+            <form onsubmit="salvarCartaoPerfil(event)" class="p-5 space-y-3 text-sm">
+                <div>
+                    <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">Número do Cartão *</label>
+                    <input type="text" id="card-numero" maxlength="19" placeholder="0000 0000 0000 0000" required oninput="mascaraCartao(this)" class="w-full px-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb] font-mono">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">Nome Impresso no Cartão *</label>
+                    <input type="text" id="card-titular" placeholder="COMO ESTÁ NO CARTÃO" required class="w-full px-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb] uppercase">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">Validade *</label>
+                        <input type="text" id="card-validade" maxlength="5" placeholder="MM/AA" required oninput="mascaraValidade(this)" class="w-full px-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb] text-center font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">Modalidade *</label>
+                        <select id="card-tipo" class="w-full px-3 py-3 border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
+                            <option value="Crédito">Crédito</option>
+                            <option value="Débito">Débito</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-[#4a2d36] uppercase mb-1">Apelido (opcional)</label>
+                    <input type="text" id="card-apelido" placeholder="Ex: Nubank Principal, Inter..." class="w-full px-4 py-3 border-2 border-slate-200 rounded-2xl focus:border-[#ab4e5e] focus:outline-none bg-[#fffafb]">
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-[#ab4e5e] to-[#782333] text-white font-black rounded-2xl shadow-md text-sm cursor-pointer mt-2">
+                    Salvar Cartão no Perfil
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- NAVBAR INFERIOR 5 ABAS (ESTILO IFOOD)      -->
     <!-- ========================================== -->
     <nav id="bottom-navbar" class="fixed bottom-0 left-0 right-0 z-40 max-w-xl mx-auto flex items-center safe-b" style="padding-bottom: env(safe-area-inset-bottom, 0px);">
@@ -1143,8 +1303,17 @@
         try {
             const salvas = localStorage.getItem('fomek_lojas_master');
             if (salvas) {
-                const parsed = JSON.parse(salvas);
-                if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                let parsed = JSON.parse(salvas);
+                if (Array.isArray(parsed) && parsed.length > 0) {
+                    if (!localStorage.getItem('fomek_demo_removed_v1')) {
+                        const demoIds = ['fomek-burger', 'bella-lorena-pizzas', 'acai-tropical', 'pastelaria-imperial'];
+                        parsed = parsed.filter(l => !demoIds.includes((l.id || '').toLowerCase()));
+                        parsed = parsed.map(l => l.id === 'dasilva-doceria' ? Object.assign({}, l, { whatsapp: '5512982264785' }) : l);
+                        localStorage.setItem('fomek_demo_removed_v1', '1');
+                        localStorage.setItem('fomek_lojas_master', JSON.stringify(parsed));
+                    }
+                    if (parsed.length > 0) return parsed;
+                }
             }
         } catch(e) {}
         return typeof LOJAS_PADRAO !== 'undefined' ? JSON.parse(JSON.stringify(LOJAS_PADRAO)) : [];
@@ -1213,11 +1382,35 @@
             if (loja.id === 'dasilva-doceria') {
                 const prodSalvos = localStorage.getItem('ds_produtos_v2');
                 const catSalvas = localStorage.getItem('ds_categorias');
+                let pSalvo = null, cSalvo = null;
                 if (prodSalvos) {
-                    try { loja.produtos = JSON.parse(prodSalvos); } catch(e) {}
+                    try { pSalvo = JSON.parse(prodSalvos); } catch(e) {}
                 }
                 if (catSalvas) {
-                    try { loja.categorias = JSON.parse(catSalvas); } catch(e) {}
+                    try { cSalvo = JSON.parse(catSalvas); } catch(e) {}
+                }
+
+                const minProdutos = typeof PRODUTOS_PADRAO !== 'undefined' ? PRODUTOS_PADRAO.length : 38;
+                if (Array.isArray(pSalvo) && pSalvo.length >= minProdutos) {
+                    loja.produtos = pSalvo;
+                } else if (typeof PRODUTOS_PADRAO !== 'undefined') {
+                    if (Array.isArray(pSalvo) && pSalvo.length > 0) {
+                        const map = new Map(pSalvo.map(i => [i.id, i]));
+                        const full = PRODUTOS_PADRAO.map(def => map.get(def.id) || def);
+                        pSalvo.forEach(i => { if (!full.some(f => f.id === i.id)) full.push(i); });
+                        loja.produtos = full;
+                    } else {
+                        loja.produtos = [...PRODUTOS_PADRAO];
+                    }
+                    try { localStorage.setItem('ds_produtos_v2', JSON.stringify(loja.produtos)); } catch(e){}
+                }
+
+                const minCats = typeof CATEGORIAS_PADRAO !== 'undefined' ? CATEGORIAS_PADRAO.length : 8;
+                if (Array.isArray(cSalvo) && cSalvo.length >= minCats) {
+                    loja.categorias = cSalvo;
+                } else if (typeof CATEGORIAS_PADRAO !== 'undefined') {
+                    loja.categorias = [...CATEGORIAS_PADRAO];
+                    try { localStorage.setItem('ds_categorias', JSON.stringify(CATEGORIAS_PADRAO)); } catch(e){}
                 }
             } else {
                 const prodSalvos = localStorage.getItem('ds_produtos_' + loja.id);
@@ -1351,12 +1544,12 @@
                 },
                 {
                     id: 'b3',
-                    titulo: 'Frete Grátis hoje!',
-                    subtitulo: 'Fomek Burger & Grill',
-                    lojaId: 'fomek-burger',
+                    titulo: 'Clube FOMEK • Cupons!',
+                    subtitulo: 'Entrega Grátis em Lorena',
+                    lojaId: 'dasilva-doceria',
                     gradiente: 'linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%)',
                     imagem: '',
-                    emoji: '🍔'
+                    emoji: '🎁'
                 }
             ];
 
@@ -1409,39 +1602,15 @@
                 },
                 {
                     id: 'p2',
-                    titulo: 'X Burguer Artesanal Especial c/ Queijo',
-                    lojaId: 'fomek-burger',
-                    precoDe: '20,99',
-                    precoPor: '4,99',
-                    tempo: '41–51 min',
-                    frete: 'Grátis',
-                    emoji: '🍔',
-                    imagem: '',
-                    bgCard: 'from-[#fff3e0] to-[#ffe0b2]'
-                },
-                {
-                    id: 'p3',
-                    titulo: 'Pizza Mix Flavors Grande Especial',
-                    lojaId: 'bella-lorena-pizzas',
-                    precoDe: '55,00',
-                    precoPor: '29,90',
+                    titulo: 'Fatia Brownie Ninho com Nutella',
+                    lojaId: 'dasilva-doceria',
+                    precoDe: '29,90',
+                    precoPor: '25,00',
                     tempo: '30–45 min',
                     frete: 'Grátis',
-                    emoji: '🍕',
+                    emoji: '🍰',
                     imagem: '',
-                    bgCard: 'from-[#fce4ec] to-[#f48fb1]'
-                },
-                {
-                    id: 'p4',
-                    titulo: 'Açaí 500ml com Cobertura e Frutas',
-                    lojaId: 'acai-tropical',
-                    precoDe: '24,90',
-                    precoPor: '15,90',
-                    tempo: '20–35 min',
-                    frete: 'Grátis',
-                    emoji: '🍇',
-                    imagem: '',
-                    bgCard: 'from-[#ede7f6] to-[#9575cd]'
+                    bgCard: 'from-[#fff3e0] to-[#ffe0b2]'
                 }
             ];
 
@@ -1472,15 +1641,15 @@
         if (!container) return;
 
         container.innerHTML = lojasMarketplace.map(loja => {
-            const primeiroNome = (loja.nome || '').split(' ')[0];
+            const nomeExibicao = loja.nome || 'Loja Parceira';
             return `
                 <button type="button" onclick="abrirLoja('${loja.id}')" class="flex flex-col items-center gap-1.5 shrink-0 group active:scale-95 transition-transform">
                     <div class="w-14 h-14 rounded-full border-2 border-[#ab4e5e] overflow-hidden bg-[#fde8ed] flex items-center justify-center shadow-md">
                         ${loja.logo ? `
-                            <img src="${loja.logo}" alt="${loja.nome}" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'text-2xl\'>${loja.emoji || '🍽️'}</span>'">
+                            <img src="${loja.logo}" alt="${nomeExibicao}" class="w-full h-full object-cover" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\'text-2xl\'>${loja.emoji || '🍽️'}</span>'">
                         ` : `<span class="text-2xl">${loja.emoji || '🍽️'}</span>`}
                     </div>
-                    <span class="text-[10px] font-bold text-[#2e171e] text-center max-w-[58px] leading-tight truncate group-hover:text-[#ab4e5e] transition-colors">${primeiroNome}</span>
+                    <span class="text-[10px] font-bold text-[#2e171e] text-center max-w-[78px] leading-tight line-clamp-2 group-hover:text-[#ab4e5e] transition-colors">${nomeExibicao}</span>
                 </button>
             `;
         }).join('');
@@ -1640,17 +1809,36 @@
                     try { cSalvo = JSON.parse(catSalvas); } catch(e){}
                 }
 
-                produtosCardapio = (Array.isArray(pSalvo) && pSalvo.length > 0)
-                    ? pSalvo
-                    : (Array.isArray(loja.produtos) && loja.produtos.length > 0)
+                const minProdutos = typeof PRODUTOS_PADRAO !== 'undefined' ? PRODUTOS_PADRAO.length : 38;
+                if (Array.isArray(pSalvo) && pSalvo.length >= minProdutos) {
+                    produtosCardapio = pSalvo;
+                } else if (typeof PRODUTOS_PADRAO !== 'undefined') {
+                    if (Array.isArray(pSalvo) && pSalvo.length > 0) {
+                        const mapSalvo = new Map(pSalvo.map(i => [i.id, i]));
+                        const merged = PRODUTOS_PADRAO.map(def => mapSalvo.get(def.id) || def);
+                        pSalvo.forEach(i => { if (!merged.some(m => m.id === i.id)) merged.push(i); });
+                        produtosCardapio = merged;
+                    } else {
+                        produtosCardapio = [...PRODUTOS_PADRAO];
+                    }
+                    try { localStorage.setItem('ds_produtos_v2', JSON.stringify(produtosCardapio)); } catch(e){}
+                } else {
+                    produtosCardapio = (Array.isArray(loja.produtos) && loja.produtos.length > 0)
                         ? [...loja.produtos]
-                        : (typeof PRODUTOS_PADRAO !== 'undefined' ? [...PRODUTOS_PADRAO] : []);
+                        : [];
+                }
 
-                categorias = (Array.isArray(cSalvo) && cSalvo.length > 0)
-                    ? cSalvo
-                    : (Array.isArray(loja.categorias) && loja.categorias.length > 0)
+                const minCats = typeof CATEGORIAS_PADRAO !== 'undefined' ? CATEGORIAS_PADRAO.length : 8;
+                if (Array.isArray(cSalvo) && cSalvo.length >= minCats) {
+                    categorias = cSalvo;
+                } else if (typeof CATEGORIAS_PADRAO !== 'undefined') {
+                    categorias = [...CATEGORIAS_PADRAO];
+                    try { localStorage.setItem('ds_categorias', JSON.stringify(CATEGORIAS_PADRAO)); } catch(e){}
+                } else {
+                    categorias = (Array.isArray(loja.categorias) && loja.categorias.length > 0)
                         ? [...loja.categorias]
-                        : (typeof CATEGORIAS_PADRAO !== 'undefined' ? [...CATEGORIAS_PADRAO] : ['Copos da Felicidade', 'Cones & Cascões', 'Fatias & Brownies']);
+                        : ['Copos da Felicidade', 'Cones & Cascões', 'Fatias & Brownies'];
+                }
             } else {
                 const prodSalvos = localStorage.getItem('ds_produtos_' + loja.id);
                 const catSalvas = localStorage.getItem('ds_categorias_' + loja.id);
@@ -1768,6 +1956,13 @@
         renderProdutos();
         atualizarBadgeSacola();
 
+        // Atualizar endereço de saída dinâmico no checkout
+        const saidaEl = document.getElementById('checkout-endereco-saida');
+        if (saidaEl) {
+            const endLoja = loja.endereco || 'Lorena - SP';
+            saidaEl.textContent = `📍 Saída: ${endLoja}. Calculamos a menor rota de tráfego até você.`;
+        }
+
         // Atualizar título da página
         document.title = `${loja.nome || 'Loja'} • FOMEK Delivery`;
 
@@ -1812,7 +2007,8 @@
                 if (resSb.ok) {
                     const dataSb = await resSb.json();
                     if (dataSb && dataSb.length > 0 && Array.isArray(dataSb[0].value)) {
-                        const rawMaster = dataSb[0].value;
+                        const demoIds = ['fomek-burger', 'bella-lorena-pizzas', 'acai-tropical', 'pastelaria-imperial'];
+                        const rawMaster = dataSb[0].value.filter(s => !demoIds.includes((s.id || '').toLowerCase()));
                         const catMap = {
                             'Doces & Sobremesas': 'doces', 'Hambúrgueres': 'burgers', 'Pizzas': 'pizzas',
                             'Açaí & Sorvetes': 'acai', 'Pastel & Salgados': 'pasteis', 'Bebidas': 'bebidas',
@@ -1887,6 +2083,36 @@
                         }
                     }
                 } catch(e) {}
+
+                // 4. Sincronização de EmailJS via Supabase
+                try {
+                    const resEmail = await fetch(`${sbUrl}/rest/v1/fomek_config?key=eq.fomek_emailjs_cfg&select=*`, {
+                        headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` }
+                    });
+                    if (resEmail.ok) {
+                        const dataEmail = await resEmail.json();
+                        if (dataEmail && dataEmail.length > 0 && dataEmail[0].value) {
+                            localStorage.setItem('fomek_emailjs_cfg', JSON.stringify(dataEmail[0].value));
+                        }
+                    }
+                } catch(e) {}
+
+                // 5. Sincronização de Notificações do App via Supabase
+                try {
+                    const resNotif = await fetch(`${sbUrl}/rest/v1/fomek_config?key=eq.fomek_notificacoes&select=*`, {
+                        headers: { 'apikey': sbKey, 'Authorization': `Bearer ${sbKey}` }
+                    });
+                    if (resNotif.ok) {
+                        const dataNotif = await resNotif.json();
+                        if (dataNotif && dataNotif.length > 0 && Array.isArray(dataNotif[0].value)) {
+                            localStorage.setItem('fomek_notificacoes', JSON.stringify(dataNotif[0].value));
+                            atualizarBadgeNotificacoes();
+                            if (!document.getElementById('view-perfil')?.classList.contains('hidden')) {
+                                renderNotificacoesPerfil();
+                            }
+                        }
+                    }
+                } catch(e) {}
             }
         } catch(e) {
             console.warn('Supabase sync silencioso:', e);
@@ -1901,8 +2127,9 @@
             if (!payload) return;
 
             let mudou = false;
-            if (Array.isArray(payload.produtos) && payload.produtos.length > 0) {
-                // Verificar se houve alteração nos produtos
+            const minProdutosEsperados = typeof PRODUTOS_PADRAO !== 'undefined' ? PRODUTOS_PADRAO.length : 38;
+            if (Array.isArray(payload.produtos) && payload.produtos.length >= minProdutosEsperados) {
+                // Só substitui se contiver a lista completa oficial (nunca sobrescreve 38 produtos com teste mock de poucos itens)
                 if (JSON.stringify(payload.produtos) !== JSON.stringify(produtosCardapio)) {
                     produtosCardapio = payload.produtos;
                     localStorage.setItem('ds_produtos_v2', JSON.stringify(produtosCardapio));
@@ -2455,7 +2682,7 @@
         const troco = document.getElementById('inp-troco')?.value.trim() || '';
         const obsGeral = document.getElementById('inp-obs-geral').value.trim();
         const nomeLoja = (lojaAtual && lojaAtual.nome) ? lojaAtual.nome : 'Da Silva Doceria';
-        const whatsLoja = (lojaAtual && lojaAtual.whatsapp) ? lojaAtual.whatsapp : (configLoja.whatsapp || '5512999999999');
+        const whatsLoja = (lojaAtual && lojaAtual.whatsapp) ? lojaAtual.whatsapp : (configLoja.whatsapp || '5512982264785');
 
         let endTxt = '';
         let rotaMotoboy = '';
@@ -2599,7 +2826,8 @@
             formaPagamento: mapaPag[pagamento] || pagamento,
             status: 'Pendente',
             pixDados: pixDados,
-            lojaId: (lojaAtual && lojaAtual.id) ? lojaAtual.id : 'dasilva-doceria'
+            lojaId: (lojaAtual && lojaAtual.id) ? lojaAtual.id : 'dasilva-doceria',
+            lojaNome: nomeLoja
         };
 
         // Salvar perfil do cliente automaticamente se ainda não cadastrado
@@ -2665,7 +2893,7 @@
         } catch(e) {}
 
         // 2. PREPARAR URL WHATSAPP DA LOJA
-        const telLimpo = (whatsLoja || '5512999999999').replace(/\D/g, '');
+        const telLimpo = (whatsLoja || '5512982264785').replace(/\D/g, '');
         urlWhatsFinalCache = `https://api.whatsapp.com/send?phone=${telLimpo}&text=${encodeURIComponent(msg)}`;
 
         fecharModalDados();
@@ -2889,9 +3117,13 @@
         } else if (tab === 'perfil') {
             if (perfil) {
                 perfil.classList.remove('hidden');
+                perfil.classList.add('ativo');
                 atualizarVisualizacaoPerfil();
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!localStorage.getItem('fomek_cliente_perfil')) {
+                setTimeout(() => abrirModalCadastroCliente('novo'), 150);
+            }
         }
     }
 
@@ -2908,7 +3140,46 @@
     }
 
     function abrirClubeFomek() {
-        showToast('🎁 Clube FOMEK em breve! Fique ligado!', 'info');
+        const modal = document.getElementById('modal-clube-fomek');
+        const lista = document.getElementById('clube-fomek-lista');
+        if (!modal || !lista) return;
+
+        let cupons = [];
+        try {
+            const raw = localStorage.getItem('fomek_cupons');
+            if (raw) cupons = JSON.parse(raw);
+        } catch(e) {}
+
+        const ativos = (Array.isArray(cupons) ? cupons : []).filter(c => c.ativo !== false);
+        if (ativos.length === 0) {
+            ativos.push(
+                { codigo: 'FRETEGRATIS', titulo: 'Entrega Grátis FOMEK', tipo: 'frete', descricao: 'Zera a taxa de entrega na sua compra!' },
+                { codigo: 'FOMEK10', titulo: '10% OFF no Pedido', tipo: 'porcentagem', valor: 10, descricao: 'Desconto especial em todo o cardápio.' }
+            );
+        }
+
+        lista.innerHTML = ativos.map(c => {
+            const badge = c.tipo === 'frete'
+                ? '🛵 FRETE GRÁTIS'
+                : c.tipo === 'porcentagem'
+                    ? `🏷️ ${c.valor || 10}% OFF`
+                    : `💵 R$ ${parseFloat(c.valor || 5).toFixed(2).replace('.', ',')} OFF`;
+            return `
+                <div class="p-3.5 rounded-2xl border-2 border-[#f0c9d0] bg-[#fffafb] flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-[#fde8ed] text-[#ab4e5e] mb-1">${badge}</span>
+                        <p class="font-black text-sm text-[#2e171e] truncate">${c.titulo || c.codigo}</p>
+                        <p class="text-[11px] text-slate-500 leading-snug">${c.descricao || 'Use no checkout antes de finalizar!'}</p>
+                        <p class="text-[11px] font-mono font-black text-[#ab4e5e] mt-1">Código: ${c.codigo}</p>
+                    </div>
+                    <button type="button" onclick="copiarECarregarCupom('${c.codigo}'); document.getElementById('modal-clube-fomek').classList.add('hidden');" class="px-3.5 py-2 bg-[#ab4e5e] hover:bg-[#8b3846] text-white font-black rounded-xl text-xs shrink-0 cursor-pointer">
+                        Usar
+                    </button>
+                </div>
+            `;
+        }).join('');
+
+        modal.classList.remove('hidden');
     }
 
     // =============================================
@@ -2998,6 +3269,7 @@
 
             if (!perfilRaw) {
                 if (headerEnd) headerEnd.textContent = "Cadastrar meu endereço";
+                atualizarBadgeNotificacoes();
                 return;
             }
 
@@ -3018,6 +3290,7 @@
             }
 
             atualizarVisualizacaoPerfil();
+            atualizarBadgeNotificacoes();
         } catch(e) {
             console.warn('Erro ao carregar perfil:', e);
         }
@@ -3033,15 +3306,19 @@
         const emailEl = document.getElementById('perfil-email-exibicao');
         const badgeStatus = document.getElementById('perfil-badge-status');
         const avIniciais = document.getElementById('perfil-avatar-iniciais');
+        const avImg = document.getElementById('perfil-avatar-img');
         const ruaNum = document.getElementById('perfil-rua-num');
         const bairroCid = document.getElementById('perfil-bairro-cidade');
         const compRef = document.getElementById('perfil-comp-ref');
         const toggleOfertas = document.getElementById('perfil-toggle-ofertas');
+        const bannerSemCad = document.getElementById('perfil-banner-sem-cadastro');
 
         if (!perfilRaw) {
+            if (bannerSemCad) bannerSemCad.classList.remove('hidden');
             if (nomeEl) nomeEl.textContent = "Visitante";
             if (emailEl) emailEl.textContent = "Toque em editar para cadastrar seu perfil";
-            if (avIniciais) avIniciais.textContent = "👤";
+            if (avImg) { avImg.src = ""; avImg.classList.add('hidden'); }
+            if (avIniciais) { avIniciais.textContent = "👤"; avIniciais.classList.remove('hidden'); }
             if (badgeStatus) {
                 badgeStatus.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300";
                 badgeStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Cadastro Pendente';
@@ -3053,13 +3330,25 @@
             if (dCpf) dCpf.textContent = "000.000.000-00";
             if (dTel) dTel.textContent = "(12) 00000-0000";
             if (dEmail) dEmail.textContent = "Não informado";
+            renderHistoricoPerfil(null);
+            renderCartoesPerfil();
+            renderCuponsPerfil();
+            renderNotificacoesPerfil();
             return;
         }
 
         try {
+            if (bannerSemCad) bannerSemCad.classList.add('hidden');
             const p = JSON.parse(perfilRaw);
             const iniciais = (p.nome || 'CF').split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
-            if (avIniciais) avIniciais.textContent = iniciais || '👤';
+            if (p.fotoPerfil && avImg) {
+                avImg.src = p.fotoPerfil;
+                avImg.classList.remove('hidden');
+                if (avIniciais) avIniciais.classList.add('hidden');
+            } else {
+                if (avImg) { avImg.src = ""; avImg.classList.add('hidden'); }
+                if (avIniciais) { avIniciais.textContent = iniciais || '👤'; avIniciais.classList.remove('hidden'); }
+            }
             if (nomeEl) nomeEl.textContent = p.nome || 'Cliente FOMEK';
             if (emailEl) emailEl.textContent = p.email || 'Não informado';
 
@@ -3092,9 +3381,255 @@
             if (dEmail) dEmail.textContent = p.email || 'Não informado';
             if (toggleOfertas) toggleOfertas.checked = p.receberOfertas !== false;
 
+            renderHistoricoPerfil(p);
+            renderCartoesPerfil();
+            renderCuponsPerfil();
+            renderNotificacoesPerfil();
         } catch(e) {
             console.warn('Erro ao atualizar visualização de perfil:', e);
         }
+    }
+
+    function salvarFotoPerfil(event) {
+        const file = event.target?.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const size = 240;
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const minSide = Math.min(img.width, img.height);
+                const sx = (img.width - minSide) / 2;
+                const sy = (img.height - minSide) / 2;
+                ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+                let p = {};
+                try { p = JSON.parse(localStorage.getItem('fomek_cliente_perfil') || '{}'); } catch(err){}
+                p.fotoPerfil = dataUrl;
+                localStorage.setItem('fomek_cliente_perfil', JSON.stringify(p));
+                atualizarVisualizacaoPerfil();
+                showToast('📸 Foto de perfil atualizada!', 'success');
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function renderHistoricoPerfil(perfil) {
+        const box = document.getElementById('perfil-historico-lista');
+        const badge = document.getElementById('perfil-total-pedidos-badge');
+        if (!box) return;
+
+        let vendas = [];
+        try { vendas = JSON.parse(localStorage.getItem('ds_vendas') || '[]'); } catch(e){}
+        if (!Array.isArray(vendas)) vendas = [];
+
+        let meusPedidos = vendas;
+        if (perfil && (perfil.email || perfil.cpf || perfil.telefone)) {
+            const filtrados = vendas.filter(v =>
+                (perfil.email && v.email && v.email.toLowerCase() === perfil.email.toLowerCase()) ||
+                (perfil.cpf && v.cpf && v.cpf === perfil.cpf) ||
+                (perfil.telefone && v.telefone && v.telefone.replace(/\D/g,'') === perfil.telefone.replace(/\D/g,''))
+            );
+            if (filtrados.length > 0) meusPedidos = filtrados;
+        }
+
+        if (badge) badge.textContent = `${meusPedidos.length} ${meusPedidos.length === 1 ? 'pedido' : 'pedidos'}`;
+
+        if (meusPedidos.length === 0) {
+            box.innerHTML = `<p class="text-xs text-slate-400 text-center py-4 bg-slate-50 rounded-2xl border border-slate-100">Você ainda não realizou nenhum pedido neste aparelho.</p>`;
+            return;
+        }
+
+        box.innerHTML = meusPedidos.slice(0, 10).map(v => {
+            const nomeLoja = v.lojaNome || (lojasMarketplace.find(l => l.id === v.lojaId)?.nome) || 'Da Silva Doceria';
+            const totalFmt = (parseFloat(v.totalBruto) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            const qtdItens = (v.itens || []).reduce((acc, i) => acc + (i.qtd || 1), 0);
+            const resumoItens = (v.itens || []).map(i => `${i.qtd}x ${i.nome}`).slice(0, 2).join(', ');
+            return `
+                <a href="pedido.html?id=${v.id}" class="block p-3.5 bg-[#fffafb] hover:bg-[#fde8ed]/40 rounded-2xl border border-[#f5dfe3] transition-colors">
+                    <div class="flex items-center justify-between gap-2">
+                        <p class="font-black text-xs text-[#2e171e] truncate">🏬 ${nomeLoja}</p>
+                        <span class="font-black text-xs text-[#ab4e5e] shrink-0">${totalFmt}</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 truncate mt-0.5">${resumoItens || `${qtdItens} item(ns)`}</p>
+                    <div class="flex items-center justify-between mt-2 text-[10px] text-slate-400">
+                        <span>${v.data || 'Recente'} • #${String(v.id).slice(-4)}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-white border border-[#f0c9d0] text-[#ab4e5e] font-bold">${v.status || 'Pendente'}</span>
+                    </div>
+                </a>
+            `;
+        }).join('');
+    }
+
+    function mascaraCartao(inp) {
+        let v = inp.value.replace(/\D/g, '').slice(0, 16);
+        inp.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    function mascaraValidade(inp) {
+        let v = inp.value.replace(/\D/g, '').slice(0, 4);
+        if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+        inp.value = v;
+    }
+
+    function abrirModalAdicionarCartao() {
+        document.getElementById('modal-adicionar-cartao')?.classList.remove('hidden');
+    }
+
+    function salvarCartaoPerfil(event) {
+        if (event) event.preventDefault();
+        const num = (document.getElementById('card-numero')?.value || '').replace(/\D/g, '');
+        const titular = (document.getElementById('card-titular')?.value || '').trim().toUpperCase();
+        const validade = (document.getElementById('card-validade')?.value || '').trim();
+        const tipo = document.getElementById('card-tipo')?.value || 'Crédito';
+        const apelido = (document.getElementById('card-apelido')?.value || '').trim();
+
+        if (num.length < 13) {
+            showToast('⚠️ Número de cartão inválido.', 'warning');
+            return;
+        }
+        const bandeira = num.startsWith('4') ? 'Visa' : (num.startsWith('5') ? 'Mastercard' : (num.startsWith('6') || num.startsWith('4011') ? 'Elo' : 'Cartão'));
+        const final4 = num.slice(-4);
+
+        let cartoes = [];
+        try { cartoes = JSON.parse(localStorage.getItem('fomek_cliente_cartoes') || '[]'); } catch(e){}
+        cartoes.push({
+            id: 'card_' + Date.now(),
+            bandeira,
+            final4,
+            titular,
+            validade,
+            tipo,
+            apelido: apelido || `${bandeira} ${tipo}`
+        });
+        localStorage.setItem('fomek_cliente_cartoes', JSON.stringify(cartoes));
+        document.getElementById('modal-adicionar-cartao')?.classList.add('hidden');
+        event.target.reset();
+        renderCartoesPerfil();
+        showToast('💳 Cartão adicionado ao seu perfil!', 'success');
+    }
+
+    function removerCartaoPerfil(id) {
+        let cartoes = [];
+        try { cartoes = JSON.parse(localStorage.getItem('fomek_cliente_cartoes') || '[]'); } catch(e){}
+        cartoes = cartoes.filter(c => c.id !== id);
+        localStorage.setItem('fomek_cliente_cartoes', JSON.stringify(cartoes));
+        renderCartoesPerfil();
+        showToast('Cartão removido.', 'info');
+    }
+
+    function renderCartoesPerfil() {
+        const box = document.getElementById('perfil-cartoes-lista');
+        if (!box) return;
+        let cartoes = [];
+        try { cartoes = JSON.parse(localStorage.getItem('fomek_cliente_cartoes') || '[]'); } catch(e){}
+        if (!Array.isArray(cartoes) || cartoes.length === 0) {
+            box.innerHTML = `<p class="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-2xl border border-slate-100">Nenhum cartão salvo. Toque em <b>+ Adicionar Cartão</b> acima.</p>`;
+            return;
+        }
+        box.innerHTML = cartoes.map(c => `
+            <div class="p-3 bg-[#fffafb] rounded-2xl border border-[#f5dfe3] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-[#2e171e] text-white flex items-center justify-center text-xs font-black shrink-0">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="font-bold text-xs text-[#2e171e] truncate">${c.apelido} •••• ${c.final4}</p>
+                        <p class="text-[10px] text-slate-500">${c.bandeira} (${c.tipo}) • Val. ${c.validade}</p>
+                    </div>
+                </div>
+                <button type="button" onclick="removerCartaoPerfil('${c.id}')" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center text-xs cursor-pointer shrink-0" title="Remover cartão">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+            </div>
+        `).join('');
+    }
+
+    function renderCuponsPerfil() {
+        const box = document.getElementById('perfil-cupons-lista');
+        if (!box) return;
+        let cupons = [];
+        try { cupons = JSON.parse(localStorage.getItem('fomek_cupons') || '[]'); } catch(e){}
+        const ativos = (Array.isArray(cupons) ? cupons : []).filter(c => c.ativo !== false);
+        if (ativos.length === 0) {
+            box.innerHTML = `<p class="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-2xl border border-slate-100">Nenhum cupom disponível no momento.</p>`;
+            return;
+        }
+        box.innerHTML = ativos.map(c => {
+            const desc = c.tipo === 'frete' ? 'Entrega Grátis' : (c.tipo === 'porcentagem' ? `${c.valor}% OFF` : `R$ ${parseFloat(c.valor||0).toFixed(2).replace('.',',')} OFF`);
+            return `
+                <div class="p-3 bg-gradient-to-r from-[#fff8f9] to-[#fde8ed]/50 rounded-2xl border border-[#f0c9d0] flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="font-black text-xs text-[#ab4e5e] font-mono">${c.codigo} • ${desc}</p>
+                        <p class="text-[11px] text-slate-600 truncate">${c.titulo || c.descricao || 'Cupom FOMEK'}</p>
+                    </div>
+                    <button type="button" onclick="copiarECarregarCupom('${c.codigo}'); navSwitchTab('inicio');" class="px-3 py-1.5 bg-[#ab4e5e] text-white font-black rounded-xl text-[11px] shrink-0 cursor-pointer">
+                        Usar
+                    </button>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function obterNotificacoesApp() {
+        let lista = [];
+        try { lista = JSON.parse(localStorage.getItem('fomek_notificacoes') || '[]'); } catch(e){}
+        if (!Array.isArray(lista) || lista.length === 0) {
+            lista = [
+                { id: 'n_welcome', titulo: 'Bem-vindo ao FOMEK Delivery!', mensagem: 'Explore as lojas de Lorena, aplique cupons no Clube FOMEK e acompanhe seu pedido em tempo real.', tipo: 'novidade', data: 'Hoje', ativa: true }
+            ];
+        }
+        return lista.filter(n => n.ativa !== false);
+    }
+
+    function atualizarBadgeNotificacoes() {
+        const badge = document.getElementById('header-notif-badge');
+        const ativos = obterNotificacoesApp();
+        if (badge) {
+            if (ativos.length > 0) {
+                badge.textContent = ativos.length > 9 ? '9+' : ativos.length;
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+            }
+        }
+    }
+
+    function renderNotificacoesPerfil() {
+        const box = document.getElementById('perfil-notificacoes-lista');
+        const count = document.getElementById('perfil-notif-count');
+        if (!box) return;
+        const lista = obterNotificacoesApp();
+        if (count) count.textContent = lista.length;
+        if (lista.length === 0) {
+            box.innerHTML = `<p class="text-xs text-slate-400 text-center py-3 bg-slate-50 rounded-2xl border border-slate-100">Nenhuma notificação no momento.</p>`;
+            return;
+        }
+        const iconMap = { promocao: '🔥', novidade: '✨', aviso: '📢' };
+        box.innerHTML = lista.map(n => `
+            <div class="p-3 bg-[#fffafb] rounded-2xl border border-[#f5dfe3] space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                    <p class="font-bold text-xs text-[#2e171e]">${iconMap[n.tipo] || '🔔'} ${n.titulo}</p>
+                    <span class="text-[10px] text-slate-400 shrink-0">${n.data || ''}</span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-snug">${n.mensagem}</p>
+            </div>
+        `).join('');
+    }
+
+    function abrirNotificacoesPerfil() {
+        navSwitchTab('perfil');
+        setTimeout(() => {
+            document.getElementById('perfil-secao-notificacoes')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 200);
     }
 
     function abrirModalCadastroCliente(modo = 'novo') {
@@ -3228,6 +3763,56 @@
         document.getElementById('etapa-cadastro-dados').classList.add('hidden');
         document.getElementById('etapa-cadastro-codigo').classList.remove('hidden');
 
+        enviarCodigoEmailReal(email, nome, codigoVerificacaoPendente);
+    }
+
+    async function enviarCodigoEmailReal(email, nome, codigo) {
+        const boxSimulado = document.getElementById('cad-codigo-banner-simulado')?.closest('.bg-emerald-50');
+        if (boxSimulado) boxSimulado.classList.add('hidden');
+
+        const defaultCfg = {
+            serviceId: 'service_65lgp0i',
+            templateId: 'template_5aw08vj',
+            publicKey: 'fWBkIueSjtLBfSebE'
+        };
+
+        let eCfg = defaultCfg;
+        try {
+            const salvo = JSON.parse(localStorage.getItem('fomek_emailjs_cfg') || 'null');
+            if (salvo && salvo.serviceId && salvo.templateId && salvo.publicKey) {
+                eCfg = salvo;
+            }
+        } catch(e) {}
+
+        try {
+            const res = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    service_id: eCfg.serviceId,
+                    template_id: eCfg.templateId,
+                    user_id: eCfg.publicKey,
+                    template_params: {
+                        to_email: email,
+                        email: email,
+                        to_name: nome,
+                        name: nome,
+                        codigo: codigo,
+                        code: codigo,
+                        app_name: 'FOMEK Delivery',
+                        suporte_email: 'fomek.adm@gmail.com'
+                    }
+                })
+            });
+            if (res.ok) {
+                showToast(`📩 Código enviado para ${email}! Verifique sua caixa de entrada.`, 'success');
+                return;
+            }
+        } catch(err) {
+            console.warn('Falha ao enviar via EmailJS:', err);
+        }
+
+        if (boxSimulado) boxSimulado.classList.remove('hidden');
         showToast(`📩 Código de segurança gerado para ${email}!`, 'info');
     }
 
@@ -3258,7 +3843,9 @@
         codigoVerificacaoPendente = String(Math.floor(100000 + Math.random() * 900000));
         document.getElementById('cad-codigo-banner-simulado').textContent = codigoVerificacaoPendente;
         document.getElementById('cad-codigo-input').value = '';
-        showToast(`🔄 Novo código enviado: ${codigoVerificacaoPendente}`, 'info');
+        const email = perfilCadastroTemporario?.email || document.getElementById('cad-email')?.value || '';
+        const nome = perfilCadastroTemporario?.nome || document.getElementById('cad-nome')?.value || 'Cliente';
+        enviarCodigoEmailReal(email, nome, codigoVerificacaoPendente);
     }
 
     function voltarParaEtapa1() {

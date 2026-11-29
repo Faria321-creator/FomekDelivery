@@ -58,7 +58,18 @@ function carregarProdutosIniciais() {
     if (ID_LOJA_ATUAL === 'dasilva-doceria') {
         const salvos = localStorage.getItem('ds_produtos_v2');
         if (salvos) {
-            try { return JSON.parse(salvos); } catch (e) {
+            try {
+                const parsed = JSON.parse(salvos);
+                const minProd = typeof PRODUTOS_PADRAO !== 'undefined' ? PRODUTOS_PADRAO.length : 38;
+                if (Array.isArray(parsed) && parsed.length >= minProd) return parsed;
+                if (Array.isArray(parsed) && parsed.length > 0 && typeof PRODUTOS_PADRAO !== 'undefined') {
+                    const map = new Map(parsed.map(i => [i.id, i]));
+                    const full = PRODUTOS_PADRAO.map(def => map.get(def.id) || def);
+                    parsed.forEach(i => { if (!full.some(f => f.id === i.id)) full.push(i); });
+                    localStorage.setItem('ds_produtos_v2', JSON.stringify(full));
+                    return full;
+                }
+            } catch (e) {
                 console.error('Erro ao ler produtos salvos:', e);
             }
         }
@@ -69,7 +80,7 @@ function carregarProdutosIniciais() {
                 if (parsed.length > 10) return parsed;
             } catch (e) {}
         }
-        return [...PRODUTOS_PADRAO];
+        return typeof PRODUTOS_PADRAO !== 'undefined' ? [...PRODUTOS_PADRAO] : [];
     } else {
         const salvos = localStorage.getItem('ds_produtos_' + ID_LOJA_ATUAL);
         if (salvos) {

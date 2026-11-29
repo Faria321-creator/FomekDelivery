@@ -4,11 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#2e171e">
-    <title>Acompanhar Pedido • FOMEK seu app de Delivery</title>
+    <title>Acompanhar Pedido • FOMEK Delivery</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="img/fomek_favicon.png">
-    <link rel="apple-touch-icon" href="img/fomek_favicon.png">
+    <link rel="apple-touch-icon" href="img/icon-192.png">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="FOMEK">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -30,15 +34,15 @@
     <header class="hero-bg text-white py-4 px-4 shadow-md sticky top-0 z-30">
         <div class="max-w-xl mx-auto flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-                <img src="img/logo.png" alt="Da Silva Doceria" class="w-10 h-10 rounded-full border border-white/30 object-cover shadow">
+                <img src="img/fomek_logo.png" alt="FOMEK Delivery" class="h-9 object-contain" onerror="this.onerror=null;this.src='img/fomek_favicon.png';this.className='w-9 h-9 rounded-full border border-white/30 object-cover shadow'">
                 <div>
-                    <h1 class="font-brand font-bold text-base leading-tight">Da Silva Doceria</h1>
-                    <p class="text-[10px] text-pink-200 uppercase tracking-widest font-semibold">FOMEK Delivery</p>
+                    <h1 class="font-brand font-bold text-base leading-tight">FOMEK Delivery</h1>
+                    <p class="text-[10px] text-pink-200 uppercase tracking-widest font-semibold">Rastreamento do Pedido</p>
                 </div>
             </a>
             <a href="index.html" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl font-bold flex items-center gap-1.5 transition-all">
                 <i class="fa-solid fa-arrow-left text-[10px]"></i>
-                <span>Cardápio</span>
+                <span>Ver Lojas</span>
             </a>
         </div>
     </header>
@@ -126,7 +130,7 @@
                 <i class="fa-solid fa-check"></i>
             </div>
             <p class="font-bold text-emerald-900 text-sm">Pagamento Aprovado com Sucesso!</p>
-            <p class="text-xs text-emerald-700">Seu pedido já foi enviado para a cozinha da doceria.</p>
+            <p class="text-xs text-emerald-700">Seu pedido já foi enviado para a cozinha da loja.</p>
         </div>
 
         <!-- Resumo dos Itens e Valores -->
@@ -169,11 +173,11 @@
         <div class="space-y-2 pt-2">
             <button type="button" onclick="abrirWhatsAppLoja()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-2xl shadow-md flex items-center justify-center gap-2 text-sm transition-all">
                 <i class="fa-brands fa-whatsapp text-lg"></i>
-                <span>Falar com a Doceria no WhatsApp</span>
+                <span>Falar com a Loja no WhatsApp</span>
             </button>
             <a href="index.html" class="w-full py-3 bg-white hover:bg-[#fff0f3] text-[#ab4e5e] font-bold rounded-2xl border border-[#f0c9d0] flex items-center justify-center gap-2 text-xs transition-all">
-                <i class="fa-solid fa-plus text-[10px]"></i>
-                <span>Fazer Outro Pedido</span>
+                <i class="fa-solid fa-store text-[10px]"></i>
+                <span>Ver Outras Lojas no FOMEK</span>
             </a>
         </div>
 
@@ -181,7 +185,10 @@
 
     <!-- Rodapé -->
     <footer class="py-4 text-center text-xs text-slate-400">
-        <p>Da Silva Doceria • FOMEK seu app de Delivery</p>
+        <div class="flex items-center justify-center gap-2">
+            <img src="img/fomek_favicon.png" alt="FOMEK" class="w-4 h-4 opacity-50 rounded-full">
+            <p>FOMEK Delivery — Lorena-SP</p>
+        </div>
     </footer>
 
     <!-- Toast Notification -->
@@ -321,7 +328,7 @@
                 activateStep(0);
                 document.getElementById('status-icon-box').innerHTML = '<i class="fa-solid fa-receipt pulse-subtle"></i>';
                 document.getElementById('status-titulo').textContent = 'Pedido Recebido!';
-                document.getElementById('status-desc').textContent = 'Seu pedido foi registrado. Aguardando confirmação do pagamento ou da doceria.';
+                document.getElementById('status-desc').textContent = 'Seu pedido foi registrado. Aguardando confirmação do pagamento ou da loja.';
             } else if (st.includes('pago') || st.includes('confirmado')) {
                 activateStep(1);
                 document.getElementById('status-icon-box').innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i>';
@@ -330,8 +337,8 @@
             } else if (st.includes('produ') || st.includes('preparo')) {
                 activateStep(2);
                 document.getElementById('status-icon-box').innerHTML = '<i class="fa-solid fa-kitchen-set text-[#ab4e5e]"></i>';
-                document.getElementById('status-titulo').textContent = 'Em Produção 🍓';
-                document.getElementById('status-desc').textContent = 'Seus doces deliciosos estão sendo preparados e embalados com todo carinho!';
+                document.getElementById('status-titulo').textContent = 'Em Produção 🔥';
+                document.getElementById('status-desc').textContent = 'Seu pedido está sendo preparado e embalado com todo carinho!';
             } else if (st.includes('entrega') || st.includes('saiu')) {
                 activateStep(3);
                 document.getElementById('status-icon-box').innerHTML = '<i class="fa-solid fa-motorcycle text-emerald-600"></i>';
@@ -341,7 +348,7 @@
                 activateStep(3);
                 document.getElementById('status-icon-box').innerHTML = '<i class="fa-solid fa-heart text-pink-600"></i>';
                 document.getElementById('status-titulo').textContent = 'Pedido Entregue! 💖';
-                document.getElementById('status-desc').textContent = 'Obrigado por escolher a Da Silva Doceria! Tenha um dia muito doce e especial.';
+                document.getElementById('status-desc').textContent = 'Obrigado por pedir pelo FOMEK Delivery! Bom apetite!';
             }
         }
 
@@ -401,7 +408,7 @@
         }
 
         function abrirWhatsAppLoja() {
-            let whats = '5512999999999';
+            let whats = '5512982264785';
             try {
                 const cfg = JSON.parse(localStorage.getItem('ds_config_loja') || '{}');
                 if (cfg.whatsapp) whats = cfg.whatsapp.replace(/\D/g, '');
