@@ -1244,8 +1244,8 @@ function navigate(page) {
         if ($('cfgSupabaseKey')) $('cfgSupabaseKey').value = cfg.key;
         try {
             const eCfg = JSON.parse(localStorage.getItem('fomek_emailjs_cfg') || '{}');
-            const svc = (!eCfg.serviceId || eCfg.serviceId === 'service_65lgp0i') ? 'service_65lgp0c' : eCfg.serviceId;
-            const tpl = (!eCfg.templateId || eCfg.templateId === 'template_5aw08vj') ? 'template_zh4ogww' : eCfg.templateId;
+            const svc = (!eCfg.serviceId || eCfg.serviceId === 'service_65lgp0c') ? 'service_65lgp0c' : eCfg.serviceId;
+            const tpl = (!eCfg.templateId || eCfg.templateId === 'template_zh4ogww') ? 'template_zh4ogww' : eCfg.templateId;
             const pub = (!eCfg.publicKey || eCfg.publicKey === 'fWBkIueSjtLBfSebE') ? 'fWBklueSJtLBfSebE' : eCfg.publicKey;
             if ($('cfgEmailJsService')) $('cfgEmailJsService').value = svc;
             if ($('cfgEmailJsTemplate')) $('cfgEmailJsTemplate').value = tpl;
